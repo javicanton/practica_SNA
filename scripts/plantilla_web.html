@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El bulo del agua de Villanueva · Análisis de redes interactivo</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --surface:#ffffff; --surface-2:#f6f6f4; --line:#e2e2df;
+  --text:#191919; --text-2:#666666; --edge:#9a9a9a; --accent:#257de0;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
+  --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647; --other:#b5b5b5;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --surface:#191919; --surface-2:#222222; --line:#333333;
+    --text:#efefef; --text-2:#9c9c9c; --edge:#6a6a6a; --accent:#338ced;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
+    --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --other:#5c5c5c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--surface);color:var(--text);font-size:14px;line-height:1.45}
+header{padding:20px 24px 8px;max-width:1500px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--text-2);max-width:900px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;max-width:1500px;margin:0 auto}
+.stat{background:var(--surface-2);border-radius:8px;padding:6px 12px;min-width:92px}
+.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--text-2);font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;padding:10px 24px;max-width:1500px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-2)}
+.ctl select,.ctl input[type=search]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
+.ctl input[type=range]{width:120px}
+.ctl.inline{flex-direction:row;align-items:center;gap:6px;color:var(--text)}
+button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1500px;margin:0 auto}
+#chart{position:relative;height:680px;border-right:1px solid var(--line)}
+#chart svg{width:100%;height:100%;display:block;cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 24px;font-size:13px}
+.legend .item{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.legend .item.off{opacity:.35}
+.legend .sw{width:12px;height:12px;border-radius:50%}
+.legend .hint{color:var(--text-2);font-size:12px;width:100%}
+aside{padding:16px 20px;overflow:auto;max-height:860px}
+aside h2{font-size:15px;margin:18px 0 6px}
+aside h2:first-child{margin-top:0}
+.concept{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:13px}
+.concept q{display:block;margin-top:6px;font-style:italic;color:var(--text-2);quotes:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover{background:var(--surface-2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+#detail dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:13px}
+#detail dt{color:var(--text-2)}
+#detail dd{margin:0;font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.tooltip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;white-space:nowrap}
+.tooltip b{font-size:13px}
+text.lbl{font-size:11px;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:3px;pointer-events:none}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:600}
+footer{max-width:1500px;margin:0 auto;padding:14px 24px 30px;color:var(--text-2);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:900px){main{grid-template-columns:1fr}#chart{height:520px;border-right:0}aside{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>El bulo del agua de Villanueva</h1>
+  <p>Red ficticia de 48 horas de conversación en redes sociales: cada punto es una cuenta y cada línea, un retuit o mención (de quien retuitea hacia quien es retuiteado). Cambia el tamaño, el color y los filtros para descubrir quién ocupa las posiciones clave en la difusión del bulo y de su desmentido.</p>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="controls">
+  <label class="ctl">Tamaño según
+    <select id="sizeBy">
+      <option value="none">Igual para todos</option>
+      <option value="indeg" selected>Grado de entrada</option>
+      <option value="outdeg">Grado de salida</option>
+      <option value="deg">Grado total</option>
+      <option value="pagerank">PageRank</option>
+      <option value="betweenness">Intermediación</option>
+      <option value="closeness">Cercanía</option>
+      <option value="seguidores">Seguidores</option>
+    </select>
+  </label>
+  <label class="ctl">Color según
+    <select id="colorBy">
+      <option value="comunidad" selected>Comunidad detectada (modularidad)</option>
+      <option value="grupo">Grupo original</option>
+      <option value="postura">Postura ante el bulo</option>
+      <option value="tipo">Tipo de cuenta</option>
+    </select>
+  </label>
+  <label class="ctl">Grado mínimo: <span id="minDegVal">0</span>
+    <input type="range" id="minDeg" min="0" max="20" value="0">
+  </label>
+  <label class="ctl inline"><input type="checkbox" id="giant"> Solo componente gigante</label>
+  <label class="ctl inline"><input type="checkbox" id="labels" checked> Etiquetas</label>
+  <label class="ctl">Buscar cuenta
+    <input type="search" id="search" placeholder="@..." list="handles">
+    <datalist id="handles"></datalist>
+  </label>
+  <span style="flex:1"></span>
+  <label class="ctl">Repulsión
+    <input type="range" id="charge" min="5" max="200" value="120">
+  </label>
+  <label class="ctl">Longitud de arista
+    <input type="range" id="dist" min="5" max="120" value="40">
+  </label>
+  <button id="scramble" title="Coloca los nodos al azar, como al abrir Gephi">Desordenar</button>
+  <button id="relayout">Ejecutar layout</button>
+</div>
+
+<main>
+  <div>
+    <div id="chart"><div class="tooltip" id="tip"></div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside>
+    <h2>Concepto</h2>
+    <div class="concept" id="concept"></div>
+
+    <h2>Cuenta seleccionada</h2>
+    <div id="detail"><p class="muted">Haz clic en un nodo para ver sus datos y resaltar sus vecinos. Clic en el fondo para deseleccionar.</p></div>
+
+    <h2 id="rankTitle">Top 10</h2>
+    <table id="rank"><thead></thead><tbody></tbody></table>
+
+    <h2>Preguntas para pensar</h2>
+    <details><summary>Bots y grado de salida</summary><p>Ordena por grado de salida. ¿Qué tipo de cuentas aparecen? Mira su antigüedad. ¿A quién apuntan sus aristas?</p></details>
+    <details><summary>Grado frente a PageRank</summary><p>Compara el top de grado de entrada con el de PageRank. ¿Qué cuenta sube? ¿Por qué un retuit de un bot vale menos que uno de un medio?</p></details>
+    <details><summary>Los puentes</summary><p>Tamaño por intermediación. ¿Qué cuentas crecen mucho respecto a su grado? ¿Qué comunidades conectan? Busca una cuenta "anónima" con pocas conexiones pero mucha intermediación.</p></details>
+    <details><summary>Comunidades</summary><p>Alterna el color entre comunidad detectada y grupo original. ¿Qué dos grupos ha fusionado el algoritmo? ¿Qué nos dice eso de lo que mide la modularidad?</p></details>
+    <details><summary>El bulo y el desmentido</summary><p>Color por postura. ¿Circulan por los mismos sitios? Si fueras verificador, ¿a qué tres cuentas contactarías primero?</p></details>
+    <details><summary>Layouts</summary><p>Pulsa “Desordenar” y luego “Ejecutar layout”. Cambia la repulsión y la longitud de arista. ¿Cambia la estructura o solo el aspecto?</p></details>
+  </aside>
+</main>
+
+<footer>
+  Datos ficticios generados con fines docentes (185 cuentas, 896 interacciones). Métricas calculadas con NetworkX: PageRank e intermediación sobre la red dirigida y ponderada; comunidades con el algoritmo de Louvain (resolución 1). Layout de fuerzas en el navegador con D3, equivalente conceptual de ForceAtlas 2 en Gephi.
+</footer>
+
+<script>
+d3.formatDefaultLocale({decimal:",",thousands:".",grouping:[3],currency:[""," €"]});
+const DATA = /*__DATA__*/null;
+
+const METRICS = {
+  none:{name:"Igual para todos",fmt:d=>"",text:"Todos los nodos tienen el mismo tamaño. Así solo ves la estructura: grupos, huecos y puentes."},
+  indeg:{name:"Grado de entrada",fmt:d3.format("d"),text:"Número de cuentas distintas que retuitean o mencionan a esta cuenta. Mide la atención que recibe.",q:"¿Recibir mucha atención significa ser influyente?"},
+  outdeg:{name:"Grado de salida",fmt:d3.format("d"),text:"Número de cuentas distintas a las que esta cuenta retuitea o menciona. Mide su actividad.",q:"¿Qué cuentas emiten mucho y no reciben nada?"},
+  deg:{name:"Grado total",fmt:d3.format("d"),text:"Suma de grado de entrada y de salida: el total de vínculos de la cuenta.",q:"¿Qué se pierde al no distinguir la dirección?"},
+  pagerank:{name:"PageRank",fmt:d3.format(".4f"),text:"Importancia según la importancia de quien te enlaza. Un retuit de una cuenta central vale más que uno de una cuenta marginal.",q:"¿Qué cuenta sube respecto al grado de entrada y por qué?"},
+  betweenness:{name:"Intermediación",fmt:d3.format(".3f"),text:"Proporción de caminos más cortos entre otras cuentas que pasan por esta. Identifica los puentes entre comunidades.",q:"¿Quién conecta grupos que, sin esa cuenta, no se oirían?"},
+  closeness:{name:"Cercanía",fmt:d3.format(".3f"),text:"Lo cerca que está la cuenta, de media, de las demás (siguiendo la dirección de las aristas hacia ella). Valores altos: la información le llega rápido.",q:"¿Coincide con el grado?"},
+  seguidores:{name:"Seguidores",fmt:d3.format(",d"),text:"Atributo de la cuenta, no una métrica de red. Sirve para comparar popularidad declarada con posición estructural.",q:"¿Las cuentas con más seguidores son las más centrales en esta conversación?"}
+};
+
+const PALETTES = {
+  comunidad:{order:["Conspiración + Bots","Vecinos Norte","Vecinos Mercado","Medios","Verificadores","Instituciones","Club de lectura","Aislado"],
+             vars:["--s8","--s1","--s4","--s3","--s7","--s6","--s5","--other"]},
+  grupo:{order:["Conspiración","Bots","Vecinos Norte","Vecinos Mercado","Medios","Verificadores","Instituciones","Club de lectura","Sin interacción"],
+         vars:["--s8","--s2","--s1","--s4","--s3","--s7","--s6","--s5","--other"]},
+  postura:{order:["Comparte","Desmiente","Neutral"],vars:["--s8","--s1","--other"]},
+  tipo:{order:["Particular","Colectivo vecinal","Medio de comunicación","Verificador","Institución","Automatizada"],
+        vars:["--s1","--s4","--s3","--s7","--s6","--s2"]}
+};
+const CONCEPT_COLOR = {
+  comunidad:"Comunidades detectadas con el algoritmo de Louvain: grupos de cuentas más conectadas entre sí que con el resto.",
+  grupo:"Grupo real de cada cuenta según el diseño del caso. Compáralo con la comunidad detectada.",
+  postura:"Qué hace cada cuenta con el bulo: lo comparte, lo desmiente o no se posiciona.",
+  tipo:"Naturaleza de la cuenta. Las automatizadas (bots) tienen poca antigüedad y mucha actividad."
+};
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const nodes = DATA.nodes.map(d=>({...d}));
+const byId = new Map(nodes.map(d=>[d.id,d]));
+const links = DATA.links.map(d=>({...d}));
+const neigh = new Map(nodes.map(d=>[d.id,new Set()]));
+links.forEach(l=>{neigh.get(l.source).add(l.target);neigh.get(l.target).add(l.source);});
+
+// ---------- stats ----------
+const S = DATA.stats;
+const statItems = [["Nodos",S.nodos],["Aristas",S.aristas],["Densidad",S.densidad],["Grado medio",S.grado_medio],
+  ["Componentes",S.componentes],["Diámetro*",S.diametro],["Camino medio*",S.camino_medio],["Modularidad",S.modularidad],["Comunidades",S.comunidades]];
+d3.select("#stats").selectAll(".stat").data(statItems).join("div").attr("class","stat")
+  .html(d=>`<b>${String(d[1]).replace(".",",")}</b><span>${d[0]}</span>`)
+  .attr("title",d=>d[0].includes("*")?"Calculado sobre el componente gigante, como red no dirigida":null);
+
+d3.select("#handles").selectAll("option").data(nodes).join("option").attr("value",d=>d.label);
+
+// ---------- svg ----------
+const chart = document.getElementById("chart");
+const svg = d3.select("#chart").append("svg");
+const g = svg.append("g");
+const defs = svg.append("defs");
+defs.append("marker").attr("id","arrow").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",7).attr("markerHeight",7).attr("markerUnits","userSpaceOnUse").attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","var(--edge)");
+const linkG = g.append("g"), nodeG = g.append("g"), labelG = g.append("g");
+let W = chart.clientWidth, H = chart.clientHeight;
+svg.attr("viewBox",[0,0,W,H]);
+const zoom = d3.zoom().scaleExtent([.2,8]).on("zoom",e=>g.attr("transform",e.transform));
+svg.call(zoom).on("click",e=>{ if(e.target===svg.node()) select(null); });
+
+const wScale = d3.scaleSqrt().domain([1,9]).range([.6,2.6]);
+let link = linkG.selectAll("line").data(links).join("line")
+  .attr("stroke","var(--edge)").attr("opacity",.35).attr("stroke-width",d=>wScale(d.weight)).attr("marker-end","url(#arrow)");
+let node = nodeG.selectAll("circle").data(nodes,d=>d.id).join("circle")
+  .attr("stroke","var(--surface)").attr("stroke-width",1.5).style("cursor","pointer")
+  .on("mouseenter",showTip).on("mousemove",moveTip).on("mouseleave",hideTip)
+  .on("click",(e,d)=>{e.stopPropagation();select(d);})
+  .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+    .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;})
+    .on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+
+nodes.forEach(d=>{d.x=W/2+(Math.random()-.5)*W*.6;d.y=H/2+(Math.random()-.5)*H*.6;});
+const sim = d3.forceSimulation(nodes)
+  .force("link",d3.forceLink(links).id(d=>d.id).distance(40).strength(l=>Math.min(1,.15+.05*l.weight)))
+  .force("charge",d3.forceManyBody().strength(-120).distanceMax(400))
+  .force("x",d3.forceX(W/2).strength(.04)).force("y",d3.forceY(H/2).strength(.04))
+  .force("collide",d3.forceCollide().radius(d=>d.r+1.5))
+  .on("tick",ticked);
+
+function ticked(){
+  link.each(function(l){
+    const dx=l.target.x-l.source.x, dy=l.target.y-l.source.y, len=Math.hypot(dx,dy)||1, r=l.target.r+2;
+    d3.select(this).attr("x1",l.source.x).attr("y1",l.source.y)
+      .attr("x2",l.target.x-dx/len*r).attr("y2",l.target.y-dy/len*r);
+  });
+  node.attr("cx",d=>d.x).attr("cy",d=>d.y);
+  labelG.selectAll("text").attr("x",d=>d.x+d.r+3).attr("y",d=>d.y+4);
+}
+
+// ---------- state ----------
+const state = {size:"indeg",color:"comunidad",minDeg:0,giant:false,labels:true,hidden:new Set(),selected:null};
+
+function colorOf(d){
+  const p = PALETTES[state.color], i = p.order.indexOf(d[state.color]);
+  return css(p.vars[i<0?p.vars.length-1:i]);
+}
+function visible(d){
+  return d.deg>=state.minDeg && (!state.giant || d.componente===0) && !state.hidden.has(d[state.color]);
+}
+
+function update(){
+  const m = state.size;
+  const vals = nodes.map(d=>m==="none"?1:d[m]);
+  const r = m==="none" ? ()=>6 : d3.scaleSqrt().domain([0,d3.max(vals)]).range([3,26]);
+  nodes.forEach(d=>d.r = m==="none"?6:r(d[m]));
+  sim.force("collide").radius(d=>d.r+1.5);
+
+  node.attr("r",d=>d.r).attr("fill",colorOf)
+    .attr("display",d=>visible(d)?null:"none");
+  link.attr("display",l=>visible(l.source)&&visible(l.target)?null:"none");
+  applyHighlight();
+
+  // etiquetas: top 12 por la métrica actual (o grado de entrada)
+  const key = m==="none"?"indeg":m;
+  const top = nodes.filter(visible).sort((a,b)=>b[key]-a[key]).slice(0,12);
+  const showL = state.labels ? (state.selected ? [state.selected,...nodes.filter(n=>neigh.get(state.selected.id).has(n.id)&&visible(n)).sort((a,b)=>b[key]-a[key]).slice(0,10)] : top) : [];
+  labelG.selectAll("text").data(showL,d=>d.id).join("text").attr("class","lbl").text(d=>d.label)
+    .attr("x",d=>d.x+d.r+3).attr("y",d=>d.y+4);
+
+  legend(); concept(); ranking(); sim.alpha(Math.max(sim.alpha(),.15)).restart();
+}
+
+function applyHighlight(){
+  const s = state.selected;
+  if(!s){ node.attr("opacity",1); link.attr("opacity",.35).attr("stroke","var(--edge)"); return; }
+  const nb = neigh.get(s.id);
+  node.attr("opacity",d=>d===s||nb.has(d.id)?1:.12);
+  link.attr("opacity",l=>l.source===s||l.target===s?.85:.04)
+      .attr("stroke",l=>l.source===s?css("--accent"):"var(--edge)");
+}
+
+function legend(){
+  const p = PALETTES[state.color];
+  const counts = d3.rollup(nodes,v=>v.length,d=>d[state.color]);
+  const items = p.order.filter(k=>counts.has(k)).map((k,i)=>({k,c:css(p.vars[p.order.indexOf(k)]),n:counts.get(k)}));
+  const L = d3.select("#legend").html("");
+  L.selectAll(".item").data(items).join("div").attr("class",d=>"item"+(state.hidden.has(d.k)?" off":""))
+    .html(d=>`<span class="sw" style="background:${d.c}"></span>${d.k} <span class="muted">(${d.n})</span>`)
+    .on("click",(e,d)=>{state.hidden.has(d.k)?state.hidden.delete(d.k):state.hidden.add(d.k);update();});
+  L.append("div").attr("class","hint").text("Clic en una categoría para ocultarla o mostrarla (filtro por partición). Rueda del ratón para hacer zoom, arrastra para mover.");
+}
+
+function concept(){
+  const m = METRICS[state.size];
+  d3.select("#concept").html(`<b>Tamaño: ${m.name}.</b> ${m.text}${m.q?`<q>${m.q}</q>`:""}<br><br><b>Color:</b> ${CONCEPT_COLOR[state.color]}`);
+}
+
+function ranking(){
+  const m = state.size==="none"?"indeg":state.size, M = METRICS[m];
+  d3.select("#rankTitle").text(`Top 10 por ${M.name.toLowerCase()}`);
+  d3.select("#rank thead").html(`<tr><th>#</th><th>Cuenta</th><th class="num">${M.name}</th></tr>`);
+  const top = nodes.filter(visible).sort((a,b)=>b[m]-a[m]).slice(0,10);
+  d3.select("#rank tbody").selectAll("tr").data(top,d=>d.id).join("tr").attr("class","row")
+    .html((d,i)=>`<td>${i+1}</td><td><span class="dot" style="background:${colorOf(d)}"></span>${d.label}</td><td class="num">${M.fmt(d[m])}</td>`)
+    .on("click",(e,d)=>select(d,true));
+}
+
+function select(d,center){
+  state.selected = d;
+  if(!d){ d3.select("#detail").html('<p class="muted">Haz clic en un nodo para ver sus datos y resaltar sus vecinos.</p>'); update(); return; }
+  const f = d3.format(".4f"), fi = d3.format(",d");
+  d3.select("#detail").html(`<p><span class="dot" style="background:${colorOf(d)}"></span><b>${d.label}</b> · ${d.tipo}</p>
+  <dl>
+    <dt>Grupo original</dt><dd>${d.grupo}</dd>
+    <dt>Comunidad detectada</dt><dd>${d.comunidad}</dd>
+    <dt>Postura</dt><dd>${d.postura}</dd>
+    <dt>Seguidores</dt><dd>${fi(d.seguidores)}</dd>
+    <dt>Antigüedad</dt><dd>${fi(d.antiguedad)} días</dd>
+    <dt>Grado entrada / salida</dt><dd>${d.indeg} / ${d.outdeg}</dd>
+    <dt>PageRank</dt><dd>${f(d.pagerank)} (${rank(d,"pagerank")}º)</dd>
+    <dt>Intermediación</dt><dd>${f(d.betweenness)} (${rank(d,"betweenness")}º)</dd>
+    <dt>Cercanía</dt><dd>${f(d.closeness)}</dd>
+    <dt>Vecinos</dt><dd>${neigh.get(d.id).size}</dd>
+  </dl>`);
+  if(center){
+    const t = d3.zoomTransform(svg.node());
+    svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(Math.max(t.k,1.6)).translate(-d.x,-d.y));
+  }
+  update();
+}
+function rank(d,m){ return nodes.filter(n=>n[m]>d[m]).length+1; }
+
+// ---------- tooltip ----------
+const tip = d3.select("#tip");
+function showTip(e,d){
+  const m = state.size==="none"?null:METRICS[state.size];
+  tip.html(`<b>${d.label}</b><br>${d.tipo} · ${d.postura}<br>${m?`${m.name}: ${m.fmt(d[state.size])}<br>`:""}Entrada ${d.indeg} · Salida ${d.outdeg}`).style("opacity",1);
+  moveTip(e);
+}
+function moveTip(e){
+  const [x,y] = d3.pointer(e,chart);
+  tip.style("left",(x+14)+"px").style("top",(y+10)+"px");
+}
+function hideTip(){ tip.style("opacity",0); }
+
+// ---------- controls ----------
+d3.select("#sizeBy").on("change",e=>{state.size=e.target.value;update();});
+d3.select("#colorBy").on("change",e=>{state.color=e.target.value;state.hidden.clear();update();});
+d3.select("#minDeg").on("input",e=>{state.minDeg=+e.target.value;d3.select("#minDegVal").text(e.target.value);update();});
+d3.select("#giant").on("change",e=>{state.giant=e.target.checked;update();});
+d3.select("#labels").on("change",e=>{state.labels=e.target.checked;update();});
+d3.select("#search").on("change",e=>{const d=nodes.find(n=>n.label.toLowerCase()===e.target.value.trim().toLowerCase()); if(d) select(d,true);});
+d3.select("#charge").on("input",e=>{sim.force("charge").strength(-e.target.value);sim.alpha(.6).restart();});
+d3.select("#dist").on("input",e=>{sim.force("link").distance(+e.target.value);sim.alpha(.6).restart();});
+d3.select("#scramble").on("click",()=>{sim.stop();nodes.forEach(d=>{d.x=Math.random()*W;d.y=Math.random()*H;});ticked();});
+d3.select("#relayout").on("click",()=>sim.alpha(1).restart());
+window.addEventListener("resize",()=>{W=chart.clientWidth;H=chart.clientHeight;svg.attr("viewBox",[0,0,W,H]);
+  sim.force("x").x(W/2);sim.force("y").y(H/2);sim.alpha(.3).restart();});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",update);
+
+update();
+</script>
+</body>
+</html>
