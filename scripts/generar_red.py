@@ -1,4 +1,5 @@
-"""Genera una red ficticia de difusión de un bulo para prácticas de SNA en Gephi.
+"""Genera la red ficticia de difusión del bulo del agua contaminada de Puerto Vera
+(universo de El Faro de Puerto Vera, NewsroomLab IA) para prácticas de ARS.
 Semilla fija: el resultado es siempre el mismo."""
 import csv, random
 from pathlib import Path
@@ -15,7 +16,8 @@ NOMBRES = ["lucia","mario","carmen","javier","elena","pablo","rocio","diego","ma
            "silvia","toni","olga","fran","maite","quique","bea","alex","nerea","luis","celia",
            "andres","pilar","gonzalo","lidia","marcos","ana","pedro","julia","miguel","teresa",
            "samuel","aitana","ramon","vega","joaquin","marina","santi","lola","berta","jaime"]
-SUF = ["_vlva","92","_gr","_77","villa","_norte","_sur","84","_ok","2003","_bcn","_real","_x","01"]
+# Mismo número de sufijos y en el mismo orden que la versión original: la estructura de la red no cambia
+SUF = ["_pv","92","_vera","_77","vera","_levante","_sur","84","_ok","2003","_cabo","_real","_x","01"]
 usados = set()
 def handle(base=None):
     while True:
@@ -48,26 +50,26 @@ def conectar(miembros, p, wmax=3):
 
 # ---------- Comunidades ----------
 # Hubs (cuentas centrales de cada comunidad)
-h_verif  = nodo("Verificadores", "Verificador", "Desmiente", 85000, 3900, "verifica_ya", "Sí")
-h_medio  = nodo("Medios", "Medio de comunicación", "Desmiente", 120000, 5200, "diario_villanueva", "Sí")
-h_ayto   = nodo("Instituciones", "Institución", "Desmiente", 64000, 4800, "ayto_villanueva", "Sí")
-h_consp  = nodo("Conspiración", "Particular", "Comparte", 41000, 900, "la_verdad_oculta")
-h_norte  = nodo("Vecinos Norte", "Colectivo vecinal", "Neutral", 9000, 2600, "vecinos_norte")
-h_mercado= nodo("Vecinos Mercado", "Colectivo vecinal", "Comparte", 6500, 2100, "plaza_mercado_vlva")
+h_verif  = nodo("Verificadores", "Verificador", "Desmiente", 28000, 3900, "verifica_litoral", "Sí")
+h_medio  = nodo("Medios", "Medio de comunicación", "Desmiente", 46000, 5200, "elfaropv", "Sí")
+h_ayto   = nodo("Instituciones", "Institución", "Desmiente", 31000, 4800, "ayto_puertovera", "Sí")
+h_consp  = nodo("Conspiración", "Particular", "Comparte", 22000, 900, "la_verdad_oculta")
+h_norte  = nodo("Vecinos El Varadero", "Colectivo vecinal", "Desmiente", 4200, 2600, "av_elvaradero")
+h_mercado= nodo("Vecinos Los Molinos", "Colectivo vecinal", "Comparte", 3100, 2100, "somos_losmolinos")
 
 verif = [h_verif] + grupo("Verificadores", 13, "Verificador", (["Desmiente","Neutral"],[9,1]), (800,20000), (1000,4000))
 medios = [h_medio] + grupo("Medios", 19, "Medio de comunicación", (["Desmiente","Neutral","Comparte"],[6,3,1]), (2000,60000), (1500,6000))
 inst = [h_ayto] + grupo("Instituciones", 7, "Institución", (["Desmiente","Neutral"],[7,3]), (1500,30000), (1500,5000))
-norte = [h_norte] + grupo("Vecinos Norte", 39, "Particular", (["Neutral","Desmiente","Comparte"],[6,2,2]), (50,2500), (200,5000))
-mercado = [h_mercado] + grupo("Vecinos Mercado", 34, "Particular", (["Comparte","Neutral","Desmiente"],[5,4,1]), (40,2000), (200,5000))
+norte = [h_norte] + grupo("Vecinos El Varadero", 39, "Particular", (["Neutral","Desmiente","Comparte"],[6,2,2]), (50,2500), (200,5000))
+mercado = [h_mercado] + grupo("Vecinos Los Molinos", 34, "Particular", (["Comparte","Neutral","Desmiente"],[5,4,1]), (40,2000), (200,5000))
 consp = [h_consp] + grupo("Conspiración", 34, "Particular", (["Comparte"],[1]), (100,15000), (100,3000))
 bots = grupo("Bots", 20, "Automatizada", (["Comparte"],[1]), (0,150), (5,60))
 
 # Puentes: pocos vínculos, mucha intermediación
 p_periodista = nodo("Medios", "Particular", "Desmiente", 7800, 3100, "periodista_ana_r", "Sí")
-p_profe      = nodo("Verificadores", "Particular", "Desmiente", 3200, 2800, "profe_quimica_vlva")
-p_tia        = nodo("Vecinos Mercado", "Particular", "Comparte", 380, 1500, "tia_merche_63")
-p_concejal   = nodo("Instituciones", "Particular", "Desmiente", 5400, 2300, "concejal_aguas")
+p_profe      = nodo("Verificadores", "Particular", "Desmiente", 3200, 2800, "profe_quimica_pv")
+p_tia        = nodo("Vecinos Los Molinos", "Particular", "Comparte", 380, 1500, "tia_merche_63")
+p_concejal   = nodo("Instituciones", "Institución", "Desmiente", 12500, 2300, "aguavera", "Sí")
 medios.append(p_periodista); verif.append(p_profe); mercado.append(p_tia); inst.append(p_concejal)
 
 # Componente aislado: club de lectura que no participa en la conversación principal
@@ -124,6 +126,22 @@ for _ in range(40):
 for m in random.sample(norte, 15): arista(m, h_medio, random.randint(1, 2))
 for m in random.sample(mercado, 10): arista(m, h_consp, random.randint(1, 3))
 
+# ---------- Nombres del universo de Puerto Vera ----------
+# Se asignan al final para no alterar la secuencia aleatoria (la estructura es idéntica)
+NOMBRES_MEDIOS = ["radiolitoralvera","veratv","diariodelacomarca","litoral_hoy","levante_digital_pv",
+    "cronica_almadel","eco_del_puerto","onda_cabo","agencia_litoral","informativos_vtv","portal_porteverano",
+    "semanario_atalaya","revista_salinas","comarca24h","elmirador_pv","noticias_costavera","gaceta_almadel",
+    "radio_ensanche","pv_directo"]
+NOMBRES_VERIF = ["faro_verifica","lupa_vera","chequeo_costa","hechos_almadel","antibulos_pv","cienciaenvera",
+    "quimica_cotidiana","comprueba_antes","fuente_fiable","dato_a_dato","ojo_critico_pv","la_contrastadora",
+    "aguaclara_divulga"]
+NOMBRES_INST = ["hospital_comarcal_pv","policialocal_pv","saludpublica_litoral","puerto_de_vera",
+    "proteccioncivil_pv","martallorente_pv","bomberos_pv"]
+for lista, miembros in [(NOMBRES_MEDIOS, medios[1:20]), (NOMBRES_VERIF, verif[1:14]), (NOMBRES_INST, inst[1:8])]:
+    assert len(lista) == len(miembros)
+    for nombre, i in zip(lista, miembros):
+        nodos[i]["Label"] = "@" + nombre
+
 # ---------- Exportar ----------
 with open(DATOS / "nodos.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(next(iter(nodos.values())).keys()))
@@ -137,5 +155,5 @@ D = nx.DiGraph()
 for i, a in nodos.items():
     D.add_node(i, **{k: v for k, v in a.items() if k != "Id"}, label=a["Label"])
 for (s, t), wt in G.items(): D.add_edge(s, t, weight=wt)
-nx.write_gexf(D, DATOS / "red_bulo_villanueva.gexf")
+nx.write_gexf(D, DATOS / "red_bulo_puertovera.gexf")
 print(len(nodos), "nodos", len(G), "aristas")

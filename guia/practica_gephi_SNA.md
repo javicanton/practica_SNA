@@ -1,13 +1,13 @@
 # Práctica de Análisis de Redes Sociales con Gephi
-## El bulo del agua de Villanueva
+## El bulo del agua contaminada de Puerto Vera
 
-> **Caso (ficticio):** en la ciudad imaginaria de Villanueva circula en redes sociales el bulo de que el agua del grifo está contaminada. Hemos recogido quién retuitea o menciona a quién durante 48 horas. Todas las cuentas y los datos son inventados.
+> **Caso (ficticio):** Puerto Vera es la ciudad imaginaria de *El Faro de Puerto Vera*, el medio simulado del proyecto NewsroomLab IA. Dos semanas después del corte de agua del 2 de octubre de 2026, circula en redes sociales el bulo de que el agua del grifo de El Varadero y Los Molinos sigue contaminada y que AGUAVERA, la empresa municipal de aguas, lo oculta. Hemos recogido quién retuitea o menciona a quién durante 48 horas (19 y 20 de octubre). Todas las cuentas y los datos son inventados. Más contexto sobre la ciudad en la [enciclopedia de Puerto Vera](https://javicanton.github.io/ui1_farodigital/puerto-vera.html).
 
 **Objetivo:** visualizar la red e identificar quién ocupa posiciones clave en la difusión del bulo y de su desmentido, aplicando los conceptos básicos del ARS: grado, intermediación, PageRank, componentes, modularidad y layouts.
 
 **Duración estimada:** 90 minutos.
 
-**Materiales complementarios:** [versión interactiva en el navegador](https://javicanton.github.io/practica_SNA/) y [cuaderno de Python en Google Colab](https://colab.research.google.com/github/javicanton/practica_SNA/blob/main/notebooks/practica_SNA_colab.ipynb).
+**Materiales complementarios:** [pieza interactiva de El Faro](https://javicanton.github.io/practica_SNA/) y [cuaderno de Python en Google Colab](https://colab.research.google.com/github/javicanton/practica_SNA/blob/main/notebooks/practica_SNA_colab.ipynb).
 **Software:** Gephi 0.10 o posterior (gratuito, [gephi.org](https://gephi.org)). Los menús se indican en español con el nombre en inglés entre paréntesis, por si tienes la interfaz en inglés.
 
 ---
@@ -20,7 +20,7 @@ Descárgalos de la carpeta [`datos/`](../datos/) del repositorio.
 |---|---|
 | `nodos.csv` | 185 cuentas con sus atributos |
 | `aristas.csv` | 896 interacciones dirigidas y ponderadas |
-| `red_bulo_villanueva.gexf` | La misma red en formato nativo de Gephi (plan B si falla la importación de CSV) |
+| `red_bulo_puertovera.gexf` | La misma red en formato nativo de Gephi (plan B si falla la importación de CSV) |
 
 **Atributos de los nodos (`nodos.csv`)**
 
@@ -53,7 +53,7 @@ Descárgalos de la carpeta [`datos/`](../datos/) del repositorio.
    - En el informe final, elige **Añadir al espacio de trabajo existente** (*Append to existing workspace*). **Este paso es crítico:** si eliges un espacio nuevo, tendrás aristas sin atributos de nodo.
 5. Comprueba en la esquina superior derecha de la **Vista general** (*Overview*): **Nodos: 185, Aristas: 896**, grafo **dirigido**.
 
-> 💡 Si algo falla, abre directamente `red_bulo_villanueva.gexf` con **Archivo > Abrir**.
+> 💡 Si algo falla, abre directamente `red_bulo_puertovera.gexf` con **Archivo > Abrir**.
 
 ---
 
@@ -142,7 +142,7 @@ Pon el tamaño por **PageRank**.
 ### 6.3. Intermediación (*betweenness*)
 Pon el tamaño por **Centralidad de intermediación** (*Betweenness Centrality*).
 - *¿Qué nodos crecen mucho respecto a su grado?* Son los **puentes**: conectan comunidades que de otro modo estarían separadas.
-- Busca a la cuenta que conecta el grupo vecinal del mercado con la comunidad conspirativa. *¿Qué papel juega en la difusión del bulo?*
+- Busca a la cuenta que conecta el grupo vecinal de Los Molinos con la comunidad conspirativa. *¿Qué papel juega en la difusión del bulo?*
 - *¿Hay algún puente inesperado, una cuenta "anónima" con pocas conexiones pero alta intermediación?*
 
 ### 6.4. Componentes conexos
@@ -157,7 +157,7 @@ Pon el tamaño por **Centralidad de intermediación** (*Betweenness Centrality*)
 ### 6.6. La postura ante el bulo
 Colorea por **Partición > postura_bulo**.
 - *¿El bulo y el desmentido circulan por los mismos sitios?* *¿Hay comunidades donde convivan ambas posturas?*
-- *¿Qué comunidades estratégicas debería priorizar un verificador para que el desmentido llegue a quien recibió el bulo?*
+- *¿Qué comunidades estratégicas debería priorizar la sección de Verificación de El Faro para que el desmentido llegue a quien recibió el bulo?*
 
 ---
 
@@ -193,7 +193,7 @@ Un documento breve con:
 1. La visualización final (componente gigante, color por comunidad, tamaño por la métrica que elijas justificándola).
 2. Una tabla con las **5 cuentas más centrales** según grado de entrada, PageRank e intermediación.
 3. Respuestas a las preguntas de la sección 6 (máximo 400 palabras).
-4. Una recomendación de 100 palabras: *si fueras el equipo de verificación, ¿con qué tres cuentas contactarías primero para frenar el bulo y por qué?*
+4. Una recomendación de 100 palabras: *si fueras la sección de Verificación de El Faro, ¿con qué tres cuentas contactarías primero para frenar el bulo y por qué?*
 
 ---
 
@@ -229,20 +229,20 @@ Un documento breve con:
 - En el componente gigante, tratado como no dirigido: diámetro 6, longitud media de camino ≈ 2,9.
 
 **Centralidad**
-- **Grado de entrada:** `@la_verdad_oculta` (63) destaca muy por encima del resto, seguida de `@diario_villanueva` (34), `@vecinos_norte` (27) y `@plaza_mercado_vlva` (24).
+- **Grado de entrada:** `@la_verdad_oculta` (63) destaca muy por encima del resto, seguida de `@elfaropv` (34), `@av_elvaradero` (27) y `@somos_losmolinos` (24).
 - **Grado de salida:** lo dominan las 20 cuentas **Automatizadas** (≈ 10 aristas de salida cada una, casi ninguna de entrada, menos de 60 días de antigüedad). Es el patrón típico de amplificación artificial: inflan el grado de entrada de `@la_verdad_oculta`.
-- **PageRank:** `@la_verdad_oculta` sigue primera, pero `@ayto_villanueva` sube al segundo puesto aunque su grado de entrada es menor. Recibe enlaces de cuentas importantes (medios, verificadores), no de bots. Los bots tienen un PageRank mínimo.
-- **Intermediación (dirigida):** `@la_verdad_oculta`, `@diario_villanueva`, `@teresa92`, `@verifica_ya` y `@profe_quimica_vlva` en los primeros puestos.
+- **PageRank:** `@la_verdad_oculta` sigue primera, pero `@ayto_puertovera` sube al segundo puesto aunque su grado de entrada es menor. Recibe enlaces de cuentas importantes (medios, verificadores), no de bots. Los bots tienen un PageRank mínimo.
+- **Intermediación (dirigida):** `@la_verdad_oculta`, `@elfaropv`, `@teresa92`, `@verifica_litoral` y `@profe_quimica_pv` en los primeros puestos.
   - `@teresa92` es el **puente inesperado**: una vecina con solo 9 vínculos que, por estar conectada al diario, es la tercera en intermediación.
-  - `@profe_quimica_vlva` une verificadores y vecinos del barrio norte.
-  - `@tia_merche_63` es el puente entre el grupo vecinal del mercado y la comunidad conspirativa (sube mucho si la intermediación se calcula como no dirigida).
-  - `@periodista_ana_r` conecta medios con vecinos del norte.
+  - `@profe_quimica_pv` une verificadores y vecinos de El Varadero.
+  - `@tia_merche_63` es el puente entre el grupo vecinal de Los Molinos y la comunidad conspirativa (sube mucho si la intermediación se calcula como no dirigida).
+  - `@periodista_ana_r` conecta medios con vecinos de El Varadero.
 
 **Modularidad (Louvain, resolución 1, con pesos)**
 - Modularidad ≈ 0,65 y unas 10 comunidades (incluidos el club de lectura y los 3 aislados, que cuentan como comunidad propia cada uno).
 - Las comunidades detectadas reproducen casi exactamente `grupo_original`, con una excepción didáctica: **Conspiración y Bots se fusionan en una sola comunidad** (55 nodos). Buen punto de debate: el algoritmo detecta patrones de conexión, no la naturaleza de las cuentas.
 
-**Pregunta de la recomendación (sección 9):** una respuesta sólida apunta a los puentes (`@tia_merche_63`, `@profe_quimica_vlva`, `@periodista_ana_r`) más que a los hubs: son quienes pueden llevar el desmentido de una comunidad a otra.
+**Pregunta de la recomendación (sección 9):** una respuesta sólida apunta a los puentes (`@tia_merche_63`, `@profe_quimica_pv`, `@periodista_ana_r`) más que a los hubs: son quienes pueden llevar el desmentido de una comunidad a otra.
 
 ---
 

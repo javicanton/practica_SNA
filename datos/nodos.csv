@@ -1,185 +1,185 @@
 Id,Label,tipo_cuenta,grupo_original,postura_bulo,seguidores,antiguedad_dias,verificada
-n001,@verifica_ya,Verificador,Verificadores,Desmiente,85000,3900,Sí
-n002,@diario_villanueva,Medio de comunicación,Medios,Desmiente,120000,5200,Sí
-n003,@ayto_villanueva,Institución,Instituciones,Desmiente,64000,4800,Sí
-n004,@la_verdad_oculta,Particular,Conspiración,Comparte,41000,900,No
-n005,@vecinos_norte,Colectivo vecinal,Vecinos Norte,Neutral,9000,2600,No
-n006,@plaza_mercado_vlva,Colectivo vecinal,Vecinos Mercado,Comparte,6500,2100,No
-n007,@luis01,Verificador,Verificadores,Desmiente,17266,3096,No
-n008,@alex_ok,Verificador,Verificadores,Neutral,8116,3461,No
-n009,@samuel_real,Verificador,Verificadores,Desmiente,19561,3243,No
-n010,@eva_77,Verificador,Verificadores,Desmiente,16885,3402,No
-n011,@laura01,Verificador,Verificadores,Desmiente,3445,1453,No
-n012,@dani_bcn,Verificador,Verificadores,Desmiente,1176,3806,No
-n013,@clara_norte,Verificador,Verificadores,Desmiente,13816,2030,No
-n014,@elena_real,Verificador,Verificadores,Desmiente,17629,3612,No
-n015,@lauravilla,Verificador,Verificadores,Desmiente,19066,3203,No
-n016,@mario01,Verificador,Verificadores,Desmiente,19721,2265,No
-n017,@oscar92,Verificador,Verificadores,Desmiente,12712,2888,No
-n018,@dani01,Verificador,Verificadores,Desmiente,19992,3271,No
-n019,@vega84,Verificador,Verificadores,Desmiente,17392,3458,No
-n020,@aitana_sur,Medio de comunicación,Medios,Desmiente,36383,3618,No
-n021,@toni_x,Medio de comunicación,Medios,Desmiente,33404,5702,No
-n022,@teresa_vlva,Medio de comunicación,Medios,Desmiente,16714,2556,No
-n023,@gonzalo2003,Medio de comunicación,Medios,Comparte,36289,2340,No
-n024,@vega_77,Medio de comunicación,Medios,Desmiente,11333,5449,No
-n025,@andres84,Medio de comunicación,Medios,Neutral,9996,5242,No
-n026,@fran_sur,Medio de comunicación,Medios,Neutral,37758,3556,No
-n027,@miguel_bcn,Medio de comunicación,Medios,Neutral,22160,5990,No
-n028,@oscar_77,Medio de comunicación,Medios,Desmiente,33384,4792,No
-n029,@carmen_gr,Medio de comunicación,Medios,Desmiente,19631,1575,No
-n030,@miguel_ok,Medio de comunicación,Medios,Neutral,41142,5253,No
-n031,@sara_real,Medio de comunicación,Medios,Comparte,25588,3137,No
-n032,@miguel_sur,Medio de comunicación,Medios,Desmiente,35506,5572,No
-n033,@alba84,Medio de comunicación,Medios,Desmiente,4203,3876,No
-n034,@pilar_real,Medio de comunicación,Medios,Comparte,8447,5091,No
-n035,@eva_gr,Medio de comunicación,Medios,Neutral,35762,3620,No
-n036,@lola92,Medio de comunicación,Medios,Comparte,57210,5425,No
-n037,@rocio_77,Medio de comunicación,Medios,Neutral,34664,4532,No
-n038,@eva_vlva,Medio de comunicación,Medios,Neutral,28955,2698,No
-n039,@olga01,Institución,Instituciones,Desmiente,16285,3878,No
-n040,@hugo92,Institución,Instituciones,Desmiente,27510,2314,No
-n041,@bertavilla,Institución,Instituciones,Desmiente,26136,3738,No
-n042,@sergio_vlva,Institución,Instituciones,Desmiente,22321,2963,No
-n043,@pedro01,Institución,Instituciones,Desmiente,20605,3852,No
-n044,@olga_77,Institución,Instituciones,Desmiente,25108,2052,No
-n045,@vega_real,Institución,Instituciones,Desmiente,5799,3949,No
-n046,@celia_gr,Particular,Vecinos Norte,Neutral,395,3622,No
-n047,@silvia_sur,Particular,Vecinos Norte,Comparte,2450,2706,No
-n048,@miguel_77,Particular,Vecinos Norte,Neutral,658,4460,No
-n049,@vega92,Particular,Vecinos Norte,Neutral,484,3389,No
-n050,@santi_x,Particular,Vecinos Norte,Neutral,1471,3095,No
-n051,@rosa_norte,Particular,Vecinos Norte,Comparte,154,4381,No
-n052,@marina92,Particular,Vecinos Norte,Desmiente,1893,2870,No
-n053,@alex_x,Particular,Vecinos Norte,Neutral,1961,4882,No
-n054,@raul_sur,Particular,Vecinos Norte,Neutral,2471,4456,No
-n055,@andres_real,Particular,Vecinos Norte,Desmiente,1929,2111,No
-n056,@ines_bcn,Particular,Vecinos Norte,Neutral,1684,479,No
-n057,@santi01,Particular,Vecinos Norte,Comparte,235,4662,No
-n058,@gonzalo_bcn,Particular,Vecinos Norte,Neutral,822,4163,No
-n059,@raul_x,Particular,Vecinos Norte,Comparte,578,4541,No
-n060,@celia01,Particular,Vecinos Norte,Comparte,614,1513,No
-n061,@olga_sur,Particular,Vecinos Norte,Neutral,1167,3684,No
-n062,@alvaro_norte,Particular,Vecinos Norte,Comparte,1619,2697,No
-n063,@irenevilla,Particular,Vecinos Norte,Neutral,1950,4276,No
-n064,@rosa84,Particular,Vecinos Norte,Neutral,1384,4454,No
-n065,@teresa92,Particular,Vecinos Norte,Neutral,2199,2443,No
-n066,@berta92,Particular,Vecinos Norte,Comparte,997,240,No
-n067,@olga_x,Particular,Vecinos Norte,Comparte,1403,3542,No
-n068,@clara01,Particular,Vecinos Norte,Comparte,797,422,No
-n069,@julia_ok,Particular,Vecinos Norte,Neutral,2351,4888,No
-n070,@ana2003,Particular,Vecinos Norte,Neutral,1198,4753,No
-n071,@maitevilla,Particular,Vecinos Norte,Desmiente,2384,2614,No
-n072,@juliavilla,Particular,Vecinos Norte,Desmiente,593,1031,No
-n073,@rocio_bcn,Particular,Vecinos Norte,Neutral,1836,1603,No
-n074,@luis_bcn,Particular,Vecinos Norte,Neutral,1509,1719,No
-n075,@quique01,Particular,Vecinos Norte,Neutral,1334,2467,No
-n076,@saravilla,Particular,Vecinos Norte,Neutral,1338,1522,No
-n077,@irene_vlva,Particular,Vecinos Norte,Neutral,1736,2305,No
-n078,@jorge92,Particular,Vecinos Norte,Neutral,1013,388,No
-n079,@pedro84,Particular,Vecinos Norte,Neutral,2348,4922,No
-n080,@alba2003,Particular,Vecinos Norte,Desmiente,205,3511,No
-n081,@jaime_bcn,Particular,Vecinos Norte,Neutral,1945,3690,No
-n082,@andresvilla,Particular,Vecinos Norte,Comparte,1582,4306,No
-n083,@marcos_real,Particular,Vecinos Norte,Neutral,1509,672,No
-n084,@pilar_norte,Particular,Vecinos Norte,Neutral,146,2505,No
-n085,@jorge_x,Particular,Vecinos Mercado,Comparte,1615,1202,No
-n086,@olga_norte,Particular,Vecinos Mercado,Comparte,1239,366,No
-n087,@nuria2003,Particular,Vecinos Mercado,Comparte,154,1122,No
-n088,@toni_norte,Particular,Vecinos Mercado,Comparte,116,1229,No
-n089,@mario_sur,Particular,Vecinos Mercado,Neutral,1383,2675,No
-n090,@noelia_sur,Particular,Vecinos Mercado,Neutral,769,3602,No
-n091,@pedro_gr,Particular,Vecinos Mercado,Comparte,902,1998,No
-n092,@andres_ok,Particular,Vecinos Mercado,Comparte,98,4634,No
-n093,@paula_vlva,Particular,Vecinos Mercado,Comparte,562,1409,No
-n094,@berta_norte,Particular,Vecinos Mercado,Comparte,1148,4122,No
-n095,@samuel_gr,Particular,Vecinos Mercado,Comparte,1323,932,No
-n096,@teresavilla,Particular,Vecinos Mercado,Neutral,1371,4411,No
-n097,@javier_bcn,Particular,Vecinos Mercado,Comparte,1105,2800,No
-n098,@rosa_vlva,Particular,Vecinos Mercado,Neutral,1325,2189,No
-n099,@ramon_gr,Particular,Vecinos Mercado,Desmiente,1430,4366,No
-n100,@gonzalo_norte,Particular,Vecinos Mercado,Desmiente,1895,3469,No
-n101,@samuelvilla,Particular,Vecinos Mercado,Desmiente,516,4800,No
-n102,@clara84,Particular,Vecinos Mercado,Comparte,451,3269,No
-n103,@joaquin_x,Particular,Vecinos Mercado,Neutral,1163,4083,No
-n104,@nuria_bcn,Particular,Vecinos Mercado,Neutral,679,1739,No
-n105,@lola_norte,Particular,Vecinos Mercado,Comparte,1032,243,No
-n106,@pilar_sur,Particular,Vecinos Mercado,Neutral,1750,4486,No
-n107,@pablovilla,Particular,Vecinos Mercado,Neutral,1348,1613,No
-n108,@marta_real,Particular,Vecinos Mercado,Comparte,1537,2371,No
-n109,@aitana01,Particular,Vecinos Mercado,Neutral,1890,350,No
-n110,@carmen_sur,Particular,Vecinos Mercado,Neutral,668,4890,No
-n111,@berta_ok,Particular,Vecinos Mercado,Comparte,1097,1494,No
-n112,@ruben_ok,Particular,Vecinos Mercado,Comparte,330,3388,No
-n113,@nuriavilla,Particular,Vecinos Mercado,Comparte,125,1754,No
-n114,@marta_sur,Particular,Vecinos Mercado,Comparte,624,3126,No
-n115,@aitana2003,Particular,Vecinos Mercado,Comparte,1569,277,No
-n116,@clara_x,Particular,Vecinos Mercado,Neutral,1963,3662,No
-n117,@nuria_real,Particular,Vecinos Mercado,Neutral,1630,4602,No
-n118,@olga_gr,Particular,Vecinos Mercado,Neutral,407,2777,No
-n119,@silvia_bcn,Particular,Conspiración,Comparte,14635,577,No
-n120,@samuel_norte,Particular,Conspiración,Comparte,10641,108,No
+n001,@verifica_litoral,Verificador,Verificadores,Desmiente,28000,3900,Sí
+n002,@elfaropv,Medio de comunicación,Medios,Desmiente,46000,5200,Sí
+n003,@ayto_puertovera,Institución,Instituciones,Desmiente,31000,4800,Sí
+n004,@la_verdad_oculta,Particular,Conspiración,Comparte,22000,900,No
+n005,@av_elvaradero,Colectivo vecinal,Vecinos El Varadero,Desmiente,4200,2600,No
+n006,@somos_losmolinos,Colectivo vecinal,Vecinos Los Molinos,Comparte,3100,2100,No
+n007,@faro_verifica,Verificador,Verificadores,Desmiente,17266,3096,No
+n008,@lupa_vera,Verificador,Verificadores,Neutral,8116,3461,No
+n009,@chequeo_costa,Verificador,Verificadores,Desmiente,19561,3243,No
+n010,@hechos_almadel,Verificador,Verificadores,Desmiente,16885,3402,No
+n011,@antibulos_pv,Verificador,Verificadores,Desmiente,3445,1453,No
+n012,@cienciaenvera,Verificador,Verificadores,Desmiente,1176,3806,No
+n013,@quimica_cotidiana,Verificador,Verificadores,Desmiente,13816,2030,No
+n014,@comprueba_antes,Verificador,Verificadores,Desmiente,17629,3612,No
+n015,@fuente_fiable,Verificador,Verificadores,Desmiente,19066,3203,No
+n016,@dato_a_dato,Verificador,Verificadores,Desmiente,19721,2265,No
+n017,@ojo_critico_pv,Verificador,Verificadores,Desmiente,12712,2888,No
+n018,@la_contrastadora,Verificador,Verificadores,Desmiente,19992,3271,No
+n019,@aguaclara_divulga,Verificador,Verificadores,Desmiente,17392,3458,No
+n020,@radiolitoralvera,Medio de comunicación,Medios,Desmiente,36383,3618,No
+n021,@veratv,Medio de comunicación,Medios,Desmiente,33404,5702,No
+n022,@diariodelacomarca,Medio de comunicación,Medios,Desmiente,16714,2556,No
+n023,@litoral_hoy,Medio de comunicación,Medios,Comparte,36289,2340,No
+n024,@levante_digital_pv,Medio de comunicación,Medios,Desmiente,11333,5449,No
+n025,@cronica_almadel,Medio de comunicación,Medios,Neutral,9996,5242,No
+n026,@eco_del_puerto,Medio de comunicación,Medios,Neutral,37758,3556,No
+n027,@onda_cabo,Medio de comunicación,Medios,Neutral,22160,5990,No
+n028,@agencia_litoral,Medio de comunicación,Medios,Desmiente,33384,4792,No
+n029,@informativos_vtv,Medio de comunicación,Medios,Desmiente,19631,1575,No
+n030,@portal_porteverano,Medio de comunicación,Medios,Neutral,41142,5253,No
+n031,@semanario_atalaya,Medio de comunicación,Medios,Comparte,25588,3137,No
+n032,@revista_salinas,Medio de comunicación,Medios,Desmiente,35506,5572,No
+n033,@comarca24h,Medio de comunicación,Medios,Desmiente,4203,3876,No
+n034,@elmirador_pv,Medio de comunicación,Medios,Comparte,8447,5091,No
+n035,@noticias_costavera,Medio de comunicación,Medios,Neutral,35762,3620,No
+n036,@gaceta_almadel,Medio de comunicación,Medios,Comparte,57210,5425,No
+n037,@radio_ensanche,Medio de comunicación,Medios,Neutral,34664,4532,No
+n038,@pv_directo,Medio de comunicación,Medios,Neutral,28955,2698,No
+n039,@hospital_comarcal_pv,Institución,Instituciones,Desmiente,16285,3878,No
+n040,@policialocal_pv,Institución,Instituciones,Desmiente,27510,2314,No
+n041,@saludpublica_litoral,Institución,Instituciones,Desmiente,26136,3738,No
+n042,@puerto_de_vera,Institución,Instituciones,Desmiente,22321,2963,No
+n043,@proteccioncivil_pv,Institución,Instituciones,Desmiente,20605,3852,No
+n044,@martallorente_pv,Institución,Instituciones,Desmiente,25108,2052,No
+n045,@bomberos_pv,Institución,Instituciones,Desmiente,5799,3949,No
+n046,@celia_vera,Particular,Vecinos El Varadero,Neutral,395,3622,No
+n047,@silvia_sur,Particular,Vecinos El Varadero,Comparte,2450,2706,No
+n048,@miguel_77,Particular,Vecinos El Varadero,Neutral,658,4460,No
+n049,@vega92,Particular,Vecinos El Varadero,Neutral,484,3389,No
+n050,@santi_x,Particular,Vecinos El Varadero,Neutral,1471,3095,No
+n051,@rosa_levante,Particular,Vecinos El Varadero,Comparte,154,4381,No
+n052,@marina92,Particular,Vecinos El Varadero,Desmiente,1893,2870,No
+n053,@alex_x,Particular,Vecinos El Varadero,Neutral,1961,4882,No
+n054,@raul_sur,Particular,Vecinos El Varadero,Neutral,2471,4456,No
+n055,@andres_real,Particular,Vecinos El Varadero,Desmiente,1929,2111,No
+n056,@ines_cabo,Particular,Vecinos El Varadero,Neutral,1684,479,No
+n057,@santi01,Particular,Vecinos El Varadero,Comparte,235,4662,No
+n058,@gonzalo_cabo,Particular,Vecinos El Varadero,Neutral,822,4163,No
+n059,@raul_x,Particular,Vecinos El Varadero,Comparte,578,4541,No
+n060,@celia01,Particular,Vecinos El Varadero,Comparte,614,1513,No
+n061,@olga_sur,Particular,Vecinos El Varadero,Neutral,1167,3684,No
+n062,@alvaro_levante,Particular,Vecinos El Varadero,Comparte,1619,2697,No
+n063,@irenevera,Particular,Vecinos El Varadero,Neutral,1950,4276,No
+n064,@rosa84,Particular,Vecinos El Varadero,Neutral,1384,4454,No
+n065,@teresa92,Particular,Vecinos El Varadero,Neutral,2199,2443,No
+n066,@berta92,Particular,Vecinos El Varadero,Comparte,997,240,No
+n067,@olga_x,Particular,Vecinos El Varadero,Comparte,1403,3542,No
+n068,@clara01,Particular,Vecinos El Varadero,Comparte,797,422,No
+n069,@julia_ok,Particular,Vecinos El Varadero,Neutral,2351,4888,No
+n070,@ana2003,Particular,Vecinos El Varadero,Neutral,1198,4753,No
+n071,@maitevera,Particular,Vecinos El Varadero,Desmiente,2384,2614,No
+n072,@juliavera,Particular,Vecinos El Varadero,Desmiente,593,1031,No
+n073,@rocio_cabo,Particular,Vecinos El Varadero,Neutral,1836,1603,No
+n074,@luis_cabo,Particular,Vecinos El Varadero,Neutral,1509,1719,No
+n075,@quique01,Particular,Vecinos El Varadero,Neutral,1334,2467,No
+n076,@saravera,Particular,Vecinos El Varadero,Neutral,1338,1522,No
+n077,@irene_pv,Particular,Vecinos El Varadero,Neutral,1736,2305,No
+n078,@jorge92,Particular,Vecinos El Varadero,Neutral,1013,388,No
+n079,@pedro84,Particular,Vecinos El Varadero,Neutral,2348,4922,No
+n080,@alba2003,Particular,Vecinos El Varadero,Desmiente,205,3511,No
+n081,@jaime_cabo,Particular,Vecinos El Varadero,Neutral,1945,3690,No
+n082,@andresvera,Particular,Vecinos El Varadero,Comparte,1582,4306,No
+n083,@marcos_real,Particular,Vecinos El Varadero,Neutral,1509,672,No
+n084,@pilar_levante,Particular,Vecinos El Varadero,Neutral,146,2505,No
+n085,@jorge_x,Particular,Vecinos Los Molinos,Comparte,1615,1202,No
+n086,@olga_levante,Particular,Vecinos Los Molinos,Comparte,1239,366,No
+n087,@nuria2003,Particular,Vecinos Los Molinos,Comparte,154,1122,No
+n088,@toni_levante,Particular,Vecinos Los Molinos,Comparte,116,1229,No
+n089,@mario_sur,Particular,Vecinos Los Molinos,Neutral,1383,2675,No
+n090,@noelia_sur,Particular,Vecinos Los Molinos,Neutral,769,3602,No
+n091,@pedro_vera,Particular,Vecinos Los Molinos,Comparte,902,1998,No
+n092,@andres_ok,Particular,Vecinos Los Molinos,Comparte,98,4634,No
+n093,@paula_pv,Particular,Vecinos Los Molinos,Comparte,562,1409,No
+n094,@berta_levante,Particular,Vecinos Los Molinos,Comparte,1148,4122,No
+n095,@samuel_vera,Particular,Vecinos Los Molinos,Comparte,1323,932,No
+n096,@teresavera,Particular,Vecinos Los Molinos,Neutral,1371,4411,No
+n097,@javier_cabo,Particular,Vecinos Los Molinos,Comparte,1105,2800,No
+n098,@rosa_pv,Particular,Vecinos Los Molinos,Neutral,1325,2189,No
+n099,@ramon_vera,Particular,Vecinos Los Molinos,Desmiente,1430,4366,No
+n100,@gonzalo_levante,Particular,Vecinos Los Molinos,Desmiente,1895,3469,No
+n101,@samuelvera,Particular,Vecinos Los Molinos,Desmiente,516,4800,No
+n102,@clara84,Particular,Vecinos Los Molinos,Comparte,451,3269,No
+n103,@joaquin_x,Particular,Vecinos Los Molinos,Neutral,1163,4083,No
+n104,@nuria_cabo,Particular,Vecinos Los Molinos,Neutral,679,1739,No
+n105,@lola_levante,Particular,Vecinos Los Molinos,Comparte,1032,243,No
+n106,@pilar_sur,Particular,Vecinos Los Molinos,Neutral,1750,4486,No
+n107,@pablovera,Particular,Vecinos Los Molinos,Neutral,1348,1613,No
+n108,@marta_real,Particular,Vecinos Los Molinos,Comparte,1537,2371,No
+n109,@aitana01,Particular,Vecinos Los Molinos,Neutral,1890,350,No
+n110,@carmen_sur,Particular,Vecinos Los Molinos,Neutral,668,4890,No
+n111,@berta_ok,Particular,Vecinos Los Molinos,Comparte,1097,1494,No
+n112,@ruben_ok,Particular,Vecinos Los Molinos,Comparte,330,3388,No
+n113,@nuriavera,Particular,Vecinos Los Molinos,Comparte,125,1754,No
+n114,@marta_sur,Particular,Vecinos Los Molinos,Comparte,624,3126,No
+n115,@aitana2003,Particular,Vecinos Los Molinos,Comparte,1569,277,No
+n116,@clara_x,Particular,Vecinos Los Molinos,Neutral,1963,3662,No
+n117,@nuria_real,Particular,Vecinos Los Molinos,Neutral,1630,4602,No
+n118,@olga_vera,Particular,Vecinos Los Molinos,Neutral,407,2777,No
+n119,@silvia_cabo,Particular,Conspiración,Comparte,14635,577,No
+n120,@samuel_levante,Particular,Conspiración,Comparte,10641,108,No
 n121,@bea2003,Particular,Conspiración,Comparte,5058,985,No
 n122,@dani92,Particular,Conspiración,Comparte,1841,1436,No
-n123,@noeliavilla,Particular,Conspiración,Comparte,12005,399,No
+n123,@noeliavera,Particular,Conspiración,Comparte,12005,399,No
 n124,@marina84,Particular,Conspiración,Comparte,10709,581,No
 n125,@andres01,Particular,Conspiración,Comparte,8602,1111,No
 n126,@pablo92,Particular,Conspiración,Comparte,9689,1513,No
-n127,@pedrovilla,Particular,Conspiración,Comparte,1539,2126,No
-n128,@nuria_norte,Particular,Conspiración,Comparte,10947,1025,No
+n127,@pedrovera,Particular,Conspiración,Comparte,1539,2126,No
+n128,@nuria_levante,Particular,Conspiración,Comparte,10947,1025,No
 n129,@alba_real,Particular,Conspiración,Comparte,9300,1458,No
-n130,@alba_gr,Particular,Conspiración,Comparte,8180,1750,No
+n130,@alba_vera,Particular,Conspiración,Comparte,8180,1750,No
 n131,@ramon_real,Particular,Conspiración,Comparte,7685,1001,No
 n132,@irene01,Particular,Conspiración,Comparte,12532,1534,No
 n133,@sergio84,Particular,Conspiración,Comparte,6352,971,No
-n134,@oscarvilla,Particular,Conspiración,Comparte,10861,622,No
+n134,@oscarvera,Particular,Conspiración,Comparte,10861,622,No
 n135,@ivan01,Particular,Conspiración,Comparte,2030,1410,No
-n136,@olga_bcn,Particular,Conspiración,Comparte,4419,695,No
+n136,@olga_cabo,Particular,Conspiración,Comparte,4419,695,No
 n137,@fran_x,Particular,Conspiración,Comparte,5535,687,No
-n138,@manu_bcn,Particular,Conspiración,Comparte,4908,2452,No
+n138,@manu_cabo,Particular,Conspiración,Comparte,4908,2452,No
 n139,@andres_sur,Particular,Conspiración,Comparte,455,2351,No
-n140,@marina_bcn,Particular,Conspiración,Comparte,11227,2126,No
+n140,@marina_cabo,Particular,Conspiración,Comparte,11227,2126,No
 n141,@ana_ok,Particular,Conspiración,Comparte,13879,2834,No
-n142,@luis_norte,Particular,Conspiración,Comparte,7053,1542,No
-n143,@luciavilla,Particular,Conspiración,Comparte,6649,808,No
+n142,@luis_levante,Particular,Conspiración,Comparte,7053,1542,No
+n143,@luciavera,Particular,Conspiración,Comparte,6649,808,No
 n144,@ruben2003,Particular,Conspiración,Comparte,4231,634,No
 n145,@aitana84,Particular,Conspiración,Comparte,6893,2049,No
 n146,@nerea92,Particular,Conspiración,Comparte,714,1000,No
 n147,@mario_x,Particular,Conspiración,Comparte,4501,1437,No
 n148,@ivan2003,Particular,Conspiración,Comparte,7589,2209,No
 n149,@pilar_77,Particular,Conspiración,Comparte,1394,2376,No
-n150,@sergio_norte,Particular,Conspiración,Comparte,286,491,No
-n151,@bea_bcn,Particular,Conspiración,Comparte,7693,945,No
+n150,@sergio_levante,Particular,Conspiración,Comparte,286,491,No
+n151,@bea_cabo,Particular,Conspiración,Comparte,7693,945,No
 n152,@maite_sur,Particular,Conspiración,Comparte,5169,445,No
 n153,@marta92,Automatizada,Bots,Comparte,150,40,No
 n154,@alvaro_ok,Automatizada,Bots,Comparte,107,7,No
-n155,@celia_bcn,Automatizada,Bots,Comparte,59,35,No
+n155,@celia_cabo,Automatizada,Bots,Comparte,59,35,No
 n156,@bea84,Automatizada,Bots,Comparte,88,25,No
-n157,@sara_vlva,Automatizada,Bots,Comparte,83,58,No
+n157,@sara_pv,Automatizada,Bots,Comparte,83,58,No
 n158,@rosa_x,Automatizada,Bots,Comparte,34,6,No
-n159,@adrianvilla,Automatizada,Bots,Comparte,119,17,No
+n159,@adrianvera,Automatizada,Bots,Comparte,119,17,No
 n160,@raul2003,Automatizada,Bots,Comparte,102,24,No
-n161,@lidia_bcn,Automatizada,Bots,Comparte,105,60,No
-n162,@aitanavilla,Automatizada,Bots,Comparte,136,54,No
+n161,@lidia_cabo,Automatizada,Bots,Comparte,105,60,No
+n162,@aitanavera,Automatizada,Bots,Comparte,136,54,No
 n163,@silvia_ok,Automatizada,Bots,Comparte,23,59,No
-n164,@celia_norte,Automatizada,Bots,Comparte,125,25,No
+n164,@celia_levante,Automatizada,Bots,Comparte,125,25,No
 n165,@ramon_x,Automatizada,Bots,Comparte,19,40,No
 n166,@toni_ok,Automatizada,Bots,Comparte,65,60,No
 n167,@jaime_77,Automatizada,Bots,Comparte,27,43,No
 n168,@oscar_ok,Automatizada,Bots,Comparte,61,18,No
-n169,@ramonvilla,Automatizada,Bots,Comparte,32,37,No
-n170,@fran_bcn,Automatizada,Bots,Comparte,125,13,No
+n169,@ramonvera,Automatizada,Bots,Comparte,32,37,No
+n170,@fran_cabo,Automatizada,Bots,Comparte,125,13,No
 n171,@luis_sur,Automatizada,Bots,Comparte,83,28,No
 n172,@sergio2003,Automatizada,Bots,Comparte,138,17,No
 n173,@periodista_ana_r,Particular,Medios,Desmiente,7800,3100,Sí
-n174,@profe_quimica_vlva,Particular,Verificadores,Desmiente,3200,2800,No
-n175,@tia_merche_63,Particular,Vecinos Mercado,Comparte,380,1500,No
-n176,@concejal_aguas,Particular,Instituciones,Desmiente,5400,2300,No
-n177,@sergio_gr,Particular,Club de lectura,Neutral,186,3484,No
+n174,@profe_quimica_pv,Particular,Verificadores,Desmiente,3200,2800,No
+n175,@tia_merche_63,Particular,Vecinos Los Molinos,Comparte,380,1500,No
+n176,@aguavera,Institución,Instituciones,Desmiente,12500,2300,Sí
+n177,@sergio_vera,Particular,Club de lectura,Neutral,186,3484,No
 n178,@javier_x,Particular,Club de lectura,Neutral,702,2846,No
 n179,@lola01,Particular,Club de lectura,Neutral,65,1648,No
 n180,@marta84,Particular,Club de lectura,Neutral,303,2713,No
-n181,@ana_gr,Particular,Club de lectura,Neutral,739,719,No
+n181,@ana_vera,Particular,Club de lectura,Neutral,739,719,No
 n182,@alex84,Particular,Club de lectura,Neutral,453,3126,No
 n183,@paula_ok,Particular,Sin interacción,Neutral,19,1261,No
 n184,@marcos_sur,Particular,Sin interacción,Neutral,282,406,No

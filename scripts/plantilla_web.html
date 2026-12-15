@@ -1,152 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El bulo del agua de Villanueva · Análisis de redes interactivo</title>
+<meta name="robots" content="noindex, nofollow">
+<title>[Simulación] Así viajó el bulo del agua contaminada · El Faro de Puerto Vera</title>
+<meta name="description" content="Gráfico interactivo con datos sintéticos sobre la difusión de un bulo en redes sociales. Pieza de práctica de un medio ficticio (NewsroomLab IA, Universidad Isabel I). No describe hechos reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<!-- Estilos de El Faro de Puerto Vera (se cargan desde el sitio del medio) -->
+<link rel="stylesheet" href="https://javicanton.github.io/ui1_farodigital/assets/css/style.css">
+<link rel="stylesheet" href="https://javicanton.github.io/ui1_farodigital/assets/css/actividad.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
+/* Respaldo por si no cargan los estilos del medio */
 :root{
-  color-scheme:light;
-  --surface:#ffffff; --surface-2:#f6f6f4; --line:#e2e2df;
-  --text:#191919; --text-2:#666666; --edge:#9a9a9a; --accent:#257de0;
+  --ink:#121212; --ink-2:#333; --muted:#666; --rule:#dfdfdf; --paper:#f7f7f5; --link:#326891;
+  --sim-bg:#fff4d6; --sim-border:#e0b84c; --sim-ink:#5b4300;
+  --masthead:"UnifrakturMaguntia","Old English Text MT",serif;
+  --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  /* Visualización */
+  --surface:#ffffff; --edge:#9a9a9a; --accent:#326891;
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
   --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647; --other:#b5b5b5;
 }
-@media (prefers-color-scheme:dark){
-  :root:where(:not([data-theme="light"])){
-    color-scheme:dark;
-    --surface:#191919; --surface-2:#222222; --line:#333333;
-    --text:#efefef; --text-2:#9c9c9c; --edge:#6a6a6a; --accent:#338ced;
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
-    --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --other:#5c5c5c;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--surface);color:var(--text);font-size:14px;line-height:1.45}
-header{padding:20px 24px 8px;max-width:1500px;margin:0 auto}
-h1{font-size:22px;margin:0 0 4px}
-header p{margin:0;color:var(--text-2);max-width:900px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;max-width:1500px;margin:0 auto}
-.stat{background:var(--surface-2);border-radius:8px;padding:6px 12px;min-width:92px}
-.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.stat span{color:var(--text-2);font-size:12px}
-.controls{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;padding:10px 24px;max-width:1500px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ctl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-2)}
-.ctl select,.ctl input[type=search]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
-.ctl input[type=range]{width:120px}
-.ctl.inline{flex-direction:row;align-items:center;gap:6px;color:var(--text)}
-button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--text);cursor:pointer}
-button:hover{border-color:var(--accent)}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1500px;margin:0 auto}
-#chart{position:relative;height:680px;border-right:1px solid var(--line)}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:#fff}
+
+/* ---- Bloque de la visualización (más ancho que el texto) ---- */
+.netviz{max-width:1200px;margin:8px auto 30px;padding:0 20px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.netviz *{box-sizing:border-box}
+.nv-title{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;border-top:3px solid var(--ink);padding-top:8px;margin:0 0 4px}
+.nv-sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.stat{background:var(--paper);border-top:1px solid var(--rule);padding:6px 12px;min-width:92px}
+.stat b{display:block;font:700 18px var(--serif);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.ctl{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ctl select,.ctl input[type=search]{font:13px var(--sans);text-transform:none;letter-spacing:0;padding:5px 8px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink)}
+.ctl input[type=range]{width:120px;accent-color:var(--link)}
+.ctl.inline{flex-direction:row;align-items:center;gap:6px;color:var(--ink);text-transform:none;letter-spacing:0;font-size:13px}
+.netviz button{font:600 13px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--ink);padding:5px 12px;border-radius:2px;cursor:pointer}
+.netviz button:hover{background:var(--paper)}
+.nv-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-bottom:1px solid var(--rule)}
+#chart{position:relative;height:640px;border-right:1px solid var(--rule)}
 #chart svg{width:100%;height:100%;display:block;cursor:grab}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 24px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 0;font-size:13px}
 .legend .item{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
 .legend .item.off{opacity:.35}
 .legend .sw{width:12px;height:12px;border-radius:50%}
-.legend .hint{color:var(--text-2);font-size:12px;width:100%}
-aside{padding:16px 20px;overflow:auto;max-height:860px}
-aside h2{font-size:15px;margin:18px 0 6px}
-aside h2:first-child{margin-top:0}
-.concept{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:13px}
-.concept q{display:block;margin-top:6px;font-style:italic;color:var(--text-2);quotes:none}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.legend .hint{color:var(--muted);font-size:12px;width:100%}
+.nv-side{padding:12px 0 12px 18px;overflow:auto;max-height:640px}
+.nv-side h3{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 6px}
+.nv-side h3:first-child{margin-top:0}
+.concept{background:var(--paper);border-left:3px solid var(--link);padding:8px 12px;font-size:13px}
+.concept q{display:block;margin-top:6px;font-style:italic;color:var(--muted);quotes:none}
+.netviz table{width:100%;border-collapse:collapse;font-size:13px}
+.netviz th,.netviz td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--rule)}
+.netviz th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.netviz td.num,.netviz th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr.row{cursor:pointer}
-tr.row:hover{background:var(--surface-2)}
+.netviz #rank td:nth-child(2){white-space:nowrap}
+tr.row:hover{background:var(--paper)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 #detail dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:13px}
-#detail dt{color:var(--text-2)}
+#detail dt{color:var(--muted)}
 #detail dd{margin:0;font-variant-numeric:tabular-nums}
-.muted{color:var(--text-2)}
-.tooltip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;white-space:nowrap}
+.muted{color:var(--muted)}
+.tooltip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--ink);padding:6px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;white-space:nowrap}
 .tooltip b{font-size:13px}
-text.lbl{font-size:11px;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:3px;pointer-events:none}
-details{margin-top:6px}
-summary{cursor:pointer;font-weight:600}
-footer{max-width:1500px;margin:0 auto;padding:14px 24px 30px;color:var(--text-2);font-size:12px;border-top:1px solid var(--line)}
-@media (max-width:900px){main{grid-template-columns:1fr}#chart{height:520px;border-right:0}aside{max-height:none}}
+text.lbl{font:11px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.nv-source{font-size:11px;color:var(--muted);margin:8px 0 0}
+.preguntas details{border-bottom:1px solid var(--rule);padding:6px 0}
+.preguntas summary{cursor:pointer;font-weight:600;font-family:var(--sans);font-size:15px}
+.preguntas p{font-family:var(--sans);font-size:15px;margin:6px 0 0}
+@media (max-width:900px){.nv-grid{grid-template-columns:1fr}#chart{height:520px;border-right:0}.nv-side{max-height:none;padding-left:0}}
 </style>
 </head>
 <body>
-<header>
-  <h1>El bulo del agua de Villanueva</h1>
-  <p>Red ficticia de 48 horas de conversación en redes sociales: cada punto es una cuenta y cada línea, un retuit o mención (de quien retuitea hacia quien es retuiteado). Cambia el tamaño, el color y los filtros para descubrir quién ocupa las posiciones clave en la difusión del bulo y de su desmentido.</p>
-</header>
 
-<div class="stats" id="stats"></div>
-
-<div class="controls">
-  <label class="ctl">Tamaño según
-    <select id="sizeBy">
-      <option value="none">Igual para todos</option>
-      <option value="indeg" selected>Grado de entrada</option>
-      <option value="outdeg">Grado de salida</option>
-      <option value="deg">Grado total</option>
-      <option value="pagerank">PageRank</option>
-      <option value="betweenness">Intermediación</option>
-      <option value="closeness">Cercanía</option>
-      <option value="seguidores">Seguidores</option>
-    </select>
-  </label>
-  <label class="ctl">Color según
-    <select id="colorBy">
-      <option value="comunidad" selected>Comunidad detectada (modularidad)</option>
-      <option value="grupo">Grupo original</option>
-      <option value="postura">Postura ante el bulo</option>
-      <option value="tipo">Tipo de cuenta</option>
-    </select>
-  </label>
-  <label class="ctl">Grado mínimo: <span id="minDegVal">0</span>
-    <input type="range" id="minDeg" min="0" max="20" value="0">
-  </label>
-  <label class="ctl inline"><input type="checkbox" id="giant"> Solo componente gigante</label>
-  <label class="ctl inline"><input type="checkbox" id="labels" checked> Etiquetas</label>
-  <label class="ctl">Buscar cuenta
-    <input type="search" id="search" placeholder="@..." list="handles">
-    <datalist id="handles"></datalist>
-  </label>
-  <span style="flex:1"></span>
-  <label class="ctl">Repulsión
-    <input type="range" id="charge" min="5" max="200" value="120">
-  </label>
-  <label class="ctl">Longitud de arista
-    <input type="range" id="dist" min="5" max="120" value="40">
-  </label>
-  <button id="scramble" title="Coloca los nodos al azar, como al abrir Gephi">Desordenar</button>
-  <button id="relayout">Ejecutar layout</button>
+<div class="sim-bar" role="note">
+  <div class="wrap">
+    <strong>SIMULACIÓN</strong>
+    <span>Medio ficticio con fines docentes (Proyecto de Innovación Docente NewsroomLab IA, Universidad Isabel I). Puerto Vera no existe y nada de lo publicado aquí es información sobre hechos reales.</span>
+    <a href="https://javicanton.github.io/ui1_farodigital/sobre.html">Qué es este medio</a>
+  </div>
 </div>
 
-<main>
-  <div>
-    <div id="chart"><div class="tooltip" id="tip"></div></div>
-    <div class="legend" id="legend"></div>
+<header class="wrap">
+  <div class="masthead" style="padding-top:14px">
+    <a href="https://javicanton.github.io/ui1_farodigital/index.html"><h1 style="font-size:clamp(30px,5vw,46px)">El Faro de Puerto Vera</h1></a>
   </div>
-  <aside>
-    <h2>Concepto</h2>
-    <div class="concept" id="concept"></div>
+</header>
 
-    <h2>Cuenta seleccionada</h2>
-    <div id="detail"><p class="muted">Haz clic en un nodo para ver sus datos y resaltar sus vecinos. Clic en el fondo para deseleccionar.</p></div>
+<nav class="mainnav" aria-label="Secciones" style="margin-top:10px;border-top:1px solid #121212">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html">Portada</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#local">Local</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#local">Política</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#datos">Datos</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#verificacion">Verificación</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#investigacion">Investigación</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#cultura">Cultura</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#opinion">Opinión</a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/puerto-vera.html">La ciudad</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/index.html#aula" class="about">Actividades del aula</a></li>
+      <li><a href="https://javicanton.github.io/ui1_farodigital/sobre.html" class="about">Sobre este medio</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <h2 id="rankTitle">Top 10</h2>
-    <table id="rank"><thead></thead><tbody></tbody></table>
+<main>
+  <article class="article wide wrap">
+    <p class="kicker">Verificación · Datos · Gráfico interactivo <span class="badge-sim">Simulación</span> <span class="badge-act">Análisis de redes · Práctica</span></p>
+    <h1 class="hl hl-xl">Así viajó el bulo del agua contaminada: 185 cuentas y 896 interacciones en 48 horas</h1>
+    <p class="dek">Dos semanas después del corte del 2 de octubre, un mensaje que aseguraba que el agua del grifo sigue contaminada y que AGUAVERA lo oculta recorrió las redes de Puerto Vera. Hemos reconstruido quién lo difundió, quién lo frenó y por dónde saltó de un barrio a otro.</p>
 
-    <h2>Preguntas para pensar</h2>
-    <details><summary>Bots y grado de salida</summary><p>Ordena por grado de salida. ¿Qué tipo de cuentas aparecen? Mira su antigüedad. ¿A quién apuntan sus aristas?</p></details>
-    <details><summary>Grado frente a PageRank</summary><p>Compara el top de grado de entrada con el de PageRank. ¿Qué cuenta sube? ¿Por qué un retuit de un bot vale menos que uno de un medio?</p></details>
-    <details><summary>Los puentes</summary><p>Tamaño por intermediación. ¿Qué cuentas crecen mucho respecto a su grado? ¿Qué comunidades conectan? Busca una cuenta "anónima" con pocas conexiones pero mucha intermediación.</p></details>
-    <details><summary>Comunidades</summary><p>Alterna el color entre comunidad detectada y grupo original. ¿Qué dos grupos ha fusionado el algoritmo? ¿Qué nos dice eso de lo que mide la modularidad?</p></details>
-    <details><summary>El bulo y el desmentido</summary><p>Color por postura. ¿Circulan por los mismos sitios? Si fueras verificador, ¿a qué tres cuentas contactarías primero?</p></details>
-    <details><summary>Layouts</summary><p>Pulsa “Desordenar” y luego “Ejecutar layout”. Cambia la repulsión y la longitud de arista. ¿Cambia la estructura o solo el aspecto?</p></details>
-  </aside>
+    <div class="meta">
+      <span>Por <strong>Redacción</strong> (pieza del profesorado)</span>
+      <span>22 de octubre de 2026, 9:00 · 7 min</span>
+    </div>
+
+    <div class="inline-sim">
+      <strong>Pieza de práctica en un medio simulado</strong>
+      Esta pieza es un material de aula. Las cuentas, las interacciones y los datos son ficticios y sintéticos, y forman parte de un escenario didáctico. Las publicaciones citadas no existen en ninguna red social.
+    </div>
+
+    <div class="share-row">
+      <span>Compartir:</span>
+      <button type="button" id="copy-link">Copiar enlace</button>
+      <span id="copy-ok" class="ok" role="status" aria-live="polite"></span>
+    </div>
+
+    <section class="keypoints" aria-label="Lo esencial">
+      <h2>Lo esencial</h2>
+      <ul>
+        <li>Una sola cuenta, <strong>@la_verdad_oculta</strong>, concentró la atención: 63 cuentas distintas la retuitearon o mencionaron, y una de cada tres era automatizada.</li>
+        <li>En <strong>Los Molinos</strong>, más de la mitad de las cuentas del barrio compartió el bulo. En <strong>El Varadero</strong>, una de cada cuatro.</li>
+        <li>El bulo saltó de una comunidad a otra a través de unas pocas <strong>cuentas puente</strong>, como una vecina de Los Molinos con 380 seguidores.</li>
+      </ul>
+    </section>
+
+    <div class="body">
+      <p>El domingo 19 de octubre por la tarde, una cuenta anónima publicó que el agua de El Varadero y Los Molinos «no es potable desde la rotura» de la calle Atarazanas y que AGUAVERA «tapa los análisis». El mensaje recuperaba la idea de un audio que <a href="https://javicanton.github.io/ui1_farodigital/2026-10-reportaje-charo-palomo-whatsapp.html">Charo Palomo borró el día del corte</a> en un grupo de WhatsApp del barrio. Esta vez circuló en redes abiertas.</p>
+      <p>AGUAVERA y el Ayuntamiento lo desmintieron al día siguiente, y la sección de Verificación de El Faro lo calificó como falso. Para entender cómo se movió, hemos analizado las interacciones públicas del 19 y el 20 de octubre: cada punto del gráfico es una cuenta y cada línea, un retuit o una mención, de quien difunde hacia quien es difundido.</p>
+      <p>Cambia el tamaño y el color de los puntos para descubrir quién recibe más atención, quién influye de verdad y quién hace de puente entre barrios. Pulsa en una cuenta para ver sus conexiones.</p>
+    </div>
+  </article>
+
+  <section class="netviz" aria-label="Gráfico interactivo de la red">
+    <p class="nv-title">La red del bulo, cuenta a cuenta</p>
+    <p class="nv-sub">185 cuentas y 896 interacciones entre el 19 y el 20 de octubre de 2026. Datos sintéticos.</p>
+    <div class="stats" id="stats"></div>
+
+    <div class="controls">
+      <label class="ctl">Tamaño según
+        <select id="sizeBy">
+          <option value="none">Igual para todos</option>
+          <option value="indeg" selected>Grado de entrada</option>
+          <option value="outdeg">Grado de salida</option>
+          <option value="deg">Grado total</option>
+          <option value="pagerank">PageRank</option>
+          <option value="betweenness">Intermediación</option>
+          <option value="closeness">Cercanía</option>
+          <option value="seguidores">Seguidores</option>
+        </select>
+      </label>
+      <label class="ctl">Color según
+        <select id="colorBy">
+          <option value="comunidad" selected>Comunidad detectada</option>
+          <option value="grupo">Grupo original</option>
+          <option value="postura">Postura ante el bulo</option>
+          <option value="tipo">Tipo de cuenta</option>
+        </select>
+      </label>
+      <label class="ctl">Grado mínimo: <span id="minDegVal">0</span>
+        <input type="range" id="minDeg" min="0" max="20" value="0">
+      </label>
+      <label class="ctl inline"><input type="checkbox" id="giant"> Solo componente gigante</label>
+      <label class="ctl inline"><input type="checkbox" id="labels" checked> Etiquetas</label>
+      <label class="ctl">Buscar cuenta
+        <input type="search" id="search" placeholder="@..." list="handles">
+        <datalist id="handles"></datalist>
+      </label>
+      <span style="flex:1"></span>
+      <label class="ctl">Repulsión
+        <input type="range" id="charge" min="5" max="200" value="120">
+      </label>
+      <label class="ctl">Longitud de arista
+        <input type="range" id="dist" min="5" max="120" value="40">
+      </label>
+      <button id="scramble" title="Coloca las cuentas al azar, como al abrir Gephi">Desordenar</button>
+      <button id="relayout">Ejecutar layout</button>
+    </div>
+
+    <div class="nv-grid">
+      <div>
+        <div id="chart"><div class="tooltip" id="tip"></div></div>
+      </div>
+      <aside class="nv-side">
+        <h3>Concepto</h3>
+        <div class="concept" id="concept"></div>
+        <h3>Cuenta seleccionada</h3>
+        <div id="detail"><p class="muted">Pulsa en una cuenta para ver sus datos y resaltar sus conexiones. Pulsa en el fondo para deseleccionar.</p></div>
+        <h3 id="rankTitle">Top 10</h3>
+        <table id="rank"><thead></thead><tbody></tbody></table>
+      </aside>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="nv-source">Fuente: elaboración propia con datos sintéticos del escenario didáctico. Métricas calculadas con NetworkX; comunidades con el algoritmo de Louvain. * Calculado sobre el componente gigante, como red no dirigida.</p>
+  </section>
+
+  <article class="article wide wrap" style="padding-top:0">
+    <div class="body">
+      <h2>Cómo leer el gráfico</h2>
+      <p><strong>Grado de entrada:</strong> cuántas cuentas distintas difunden a una cuenta. Mide la atención que recibe. <strong>PageRank:</strong> pondera esa atención según la importancia de quien la da; un retuit de un bot vale poco. <strong>Intermediación:</strong> cuántos de los caminos más cortos entre otras cuentas pasan por esta. Señala a los puentes. <strong>Comunidades:</strong> grupos de cuentas más conectadas entre sí que con el resto, detectados por un algoritmo sin saber a qué barrio pertenece cada una.</p>
+      <h2>Cómo hemos hecho este gráfico</h2>
+      <p>Las cuentas y las interacciones proceden de un conjunto de datos sintético, generado por código con semilla fija y revisado por el profesorado, que simula la conversación pública sobre el bulo. No se ha contrastado con ninguna fuente real porque no existe. Los datos, la guía de la práctica con Gephi y un cuaderno de Python están disponibles en el <a href="https://github.com/javicanton/practica_SNA">repositorio de la práctica</a>.</p>
+    </div>
+
+    <section class="preguntas" aria-label="Preguntas para el aula" style="margin:10px 0 26px">
+      <h2 style="font:700 22px var(--serif);margin:22px 0 6px">Preguntas para el aula</h2>
+      <details><summary>Bots y grado de salida</summary><p>Ordena por grado de salida. ¿Qué tipo de cuentas aparecen? Mira su antigüedad. ¿A quién apuntan sus aristas?</p></details>
+      <details><summary>Grado frente a PageRank</summary><p>Compara el top de grado de entrada con el de PageRank. ¿Qué cuenta sube? ¿Por qué un retuit de un bot vale menos que uno de un medio?</p></details>
+      <details><summary>Los puentes</summary><p>Tamaño por intermediación. ¿Qué cuentas crecen mucho respecto a su grado? ¿Qué barrios o comunidades conectan? Busca una cuenta «anónima» con pocas conexiones pero mucha intermediación.</p></details>
+      <details><summary>Comunidades</summary><p>Alterna el color entre comunidad detectada y grupo original. ¿Qué dos grupos ha fusionado el algoritmo? ¿Qué nos dice eso de lo que mide la modularidad?</p></details>
+      <details><summary>El bulo y el desmentido</summary><p>Color por postura. ¿Circulan por los mismos sitios? Si fueras la sección de Verificación de El Faro, ¿a qué tres cuentas contactarías primero?</p></details>
+      <details><summary>Layouts</summary><p>Pulsa «Desordenar» y luego «Ejecutar layout». Cambia la repulsión y la longitud de arista. ¿Cambia la estructura o solo el aspecto?</p></details>
+    </section>
+
+    <section class="brief-card" aria-label="Ficha de la actividad">
+      <h2>Ficha de la actividad</h2>
+      <dl>
+        <dt>Actividad</dt><dd>Análisis de redes sociales · Práctica</dd>
+        <dt>Uso</dt><dd>Explora la red, responde a las preguntas para el aula y replica el análisis con Gephi o con Python.</dd>
+        <dt>Autoría</dt><dd>Profesorado</dd>
+        <dt>Materiales</dt><dd>Red sintética generada por código (185 cuentas, 896 interacciones) y revisada por el docente.</dd>
+        <dt>Elementos simulados</dt><dd>Cuentas, publicaciones, interacciones, seguidores y posturas (todos sintéticos).</dd>
+        <dt>Importante</dt><dd>Las cuentas de personajes e instituciones de Puerto Vera son ficticias y no existen en ninguna red social.</dd>
+      </dl>
+      <p style="margin:12px 0 0"><a class="inl" href="https://github.com/javicanton/practica_SNA/blob/main/guia/practica_gephi_SNA.md" style="text-decoration:underline">Guía de la práctica con Gephi</a> · <a class="inl" href="https://colab.research.google.com/github/javicanton/practica_SNA/blob/main/notebooks/practica_SNA_colab.ipynb" style="text-decoration:underline">Cuaderno en Google Colab</a></p>
+    </section>
+  </article>
 </main>
 
-<footer>
-  Datos ficticios generados con fines docentes (185 cuentas, 896 interacciones). Métricas calculadas con NetworkX: PageRank e intermediación sobre la red dirigida y ponderada; comunidades con el algoritmo de Louvain (resolución 1). Layout de fuerzas en el navegador con D3, equivalente conceptual de ForceAtlas 2 en Gephi.
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name">El Faro de Puerto Vera</p>
+    <div class="legal">
+      <strong>Aviso:</strong> este sitio es un medio ficticio creado como recurso docente del Proyecto de Innovación Docente <em>NewsroomLab IA</em> (Grado en Periodismo, Universidad Isabel I, curso 2026-2027). Puerto Vera, sus instituciones, empresas y personas son inventadas; cualquier parecido con la realidad es casual. Los contenidos son ejercicios del alumnado y del profesorado y no constituyen información periodística sobre hechos reales. Parte de los materiales de partida se han generado con inteligencia artificial.
+    </div>
+    <nav aria-label="Pie">
+      <a href="https://javicanton.github.io/ui1_farodigital/sobre.html">Sobre este medio</a>
+      <a href="https://javicanton.github.io/ui1_farodigital/sobre.html#normas">Normas de publicación</a>
+      <a href="https://javicanton.github.io/ui1_farodigital/sobre.html#retirada">Solicitar la retirada de una pieza</a>
+      <a href="https://javicanton.github.io/ui1_farodigital/puerto-vera.html">Enciclopedia de Puerto Vera</a>
+      <a href="https://github.com/javicanton/practica_SNA">Datos y materiales de la práctica</a>
+    </nav>
+    <p style="margin-top:14px">Prototipo · NewsroomLab IA · 2026</p>
+  </div>
 </footer>
+
+<script>
+(function () {
+  var b = document.getElementById('copy-link');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var ok = document.getElementById('copy-ok');
+    function done(t) { ok.textContent = t; setTimeout(function () { ok.textContent = ''; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { done('Enlace copiado'); }, function () { done('No se pudo copiar'); });
+    } else { done('Copia la dirección desde la barra del navegador'); }
+  });
+})();
+</script>
 
 <script>
 d3.formatDefaultLocale({decimal:",",thousands:".",grouping:[3],currency:[""," €"]});
@@ -164,9 +295,9 @@ const METRICS = {
 };
 
 const PALETTES = {
-  comunidad:{order:["Conspiración + Bots","Vecinos Norte","Vecinos Mercado","Medios","Verificadores","Instituciones","Club de lectura","Aislado"],
+  comunidad:{order:["Conspiración + Bots","Vecinos El Varadero","Vecinos Los Molinos","Medios","Verificadores","Instituciones","Club de lectura","Aislado"],
              vars:["--s8","--s1","--s4","--s3","--s7","--s6","--s5","--other"]},
-  grupo:{order:["Conspiración","Bots","Vecinos Norte","Vecinos Mercado","Medios","Verificadores","Instituciones","Club de lectura","Sin interacción"],
+  grupo:{order:["Conspiración","Bots","Vecinos El Varadero","Vecinos Los Molinos","Medios","Verificadores","Instituciones","Club de lectura","Sin interacción"],
          vars:["--s8","--s2","--s1","--s4","--s3","--s7","--s6","--s5","--other"]},
   postura:{order:["Comparte","Desmiente","Neutral"],vars:["--s8","--s1","--other"]},
   tipo:{order:["Particular","Colectivo vecinal","Medio de comunicación","Verificador","Institución","Automatizada"],
@@ -289,7 +420,7 @@ function legend(){
   L.selectAll(".item").data(items).join("div").attr("class",d=>"item"+(state.hidden.has(d.k)?" off":""))
     .html(d=>`<span class="sw" style="background:${d.c}"></span>${d.k} <span class="muted">(${d.n})</span>`)
     .on("click",(e,d)=>{state.hidden.has(d.k)?state.hidden.delete(d.k):state.hidden.add(d.k);update();});
-  L.append("div").attr("class","hint").text("Clic en una categoría para ocultarla o mostrarla (filtro por partición). Rueda del ratón para hacer zoom, arrastra para mover.");
+  L.append("div").attr("class","hint").text("Pulsa en una categoría para ocultarla o mostrarla (filtro por partición). Usa la rueda del ratón para hacer zoom y arrastra para moverte.");
 }
 
 function concept(){
@@ -309,7 +440,7 @@ function ranking(){
 
 function select(d,center){
   state.selected = d;
-  if(!d){ d3.select("#detail").html('<p class="muted">Haz clic en un nodo para ver sus datos y resaltar sus vecinos.</p>'); update(); return; }
+  if(!d){ d3.select("#detail").html('<p class="muted">Pulsa en una cuenta para ver sus datos y resaltar sus conexiones.</p>'); update(); return; }
   const f = d3.format(".4f"), fi = d3.format(",d");
   d3.select("#detail").html(`<p><span class="dot" style="background:${colorOf(d)}"></span><b>${d.label}</b> · ${d.tipo}</p>
   <dl>
@@ -358,7 +489,6 @@ d3.select("#scramble").on("click",()=>{sim.stop();nodes.forEach(d=>{d.x=Math.ran
 d3.select("#relayout").on("click",()=>sim.alpha(1).restart());
 window.addEventListener("resize",()=>{W=chart.clientWidth;H=chart.clientHeight;svg.attr("viewBox",[0,0,W,H]);
   sim.force("x").x(W/2);sim.force("y").y(H/2);sim.alpha(.3).restart();});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",update);
 
 update();
 </script>
