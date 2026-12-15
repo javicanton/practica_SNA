@@ -30,7 +30,8 @@ practica_SNA/
 │   ├── red_bulo_puertovera.gexf  La red en formato nativo de Gephi
 │   └── red.json                Red con métricas calculadas (alimenta index.html)
 ├── guia/
-│   └── practica_gephi_SNA.md   Guía paso a paso de la práctica con Gephi
+│   ├── practica_gephi_SNA.md   Guía paso a paso de la práctica con Gephi
+│   └── solucionario_profesorado.md  Resultados, interpretación y respuestas
 ├── notebooks/
 │   └── practica_SNA_colab.ipynb  Cuaderno para Google Colab
 └── scripts/
@@ -83,7 +84,7 @@ Con 185 nodos y 896 aristas, la red es lo bastante rica para la práctica y lo b
 
 ## Cómo usar los materiales
 
-**Con Gephi:** descarga `datos/nodos.csv` y `datos/aristas.csv` (o directamente `datos/red_bulo_puertovera.gexf`) y sigue la [guía](guia/practica_gephi_SNA.md). Al final de la guía hay un anexo con los resultados esperados para el profesorado.
+**Con Gephi:** descarga `datos/nodos.csv` y `datos/aristas.csv` (o directamente `datos/red_bulo_puertovera.gexf`) y sigue la [guía](guia/practica_gephi_SNA.md). El [solucionario para el profesorado](guia/solucionario_profesorado.md) recoge los resultados esperados, la interpretación de las métricas y las respuestas a las preguntas.
 
 **En el navegador:** abre la [pieza interactiva](https://javicanton.github.io/practica_SNA/). Tiene la cabecera, la banda de simulación y los avisos de El Faro, y carga sus estilos desde el sitio del medio. Permite cambiar el tamaño de los nodos según distintas métricas, colorearlos por comunidad, grupo, postura o tipo de cuenta, filtrar, buscar cuentas y reordenar el layout.
 
