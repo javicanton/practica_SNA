@@ -220,7 +220,7 @@ text.lbl{font:11px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;st
       <h2>Cómo leer el gráfico</h2>
       <p><strong>Grado de entrada:</strong> cuántas cuentas distintas difunden a una cuenta. Mide la atención que recibe. <strong>PageRank:</strong> pondera esa atención según la importancia de quien la da; un retuit de un bot vale poco. <strong>Intermediación:</strong> cuántos de los caminos más cortos entre otras cuentas pasan por esta. Señala a los puentes. <strong>Comunidades:</strong> grupos de cuentas más conectadas entre sí que con el resto, detectados por un algoritmo sin saber a qué barrio pertenece cada una.</p>
       <h2>Cómo hemos hecho este gráfico</h2>
-      <p>Las cuentas y las interacciones proceden de un conjunto de datos sintético, generado por código con semilla fija y revisado por el profesorado, que simula la conversación pública sobre el bulo. No se ha contrastado con ninguna fuente real porque no existe. Los datos, la guía de la práctica con Gephi y un cuaderno de Python están disponibles en el <a href="https://github.com/javicanton/practica_SNA">repositorio de la práctica</a>.</p>
+      <p>Las cuentas y las interacciones proceden de un conjunto de datos sintético, generado por código con semilla fija y revisado por el profesorado, que simula la conversación pública sobre el bulo. No se ha contrastado con ninguna fuente real porque no existe. Explicamos el método paso a paso, con las métricas que hemos usado y cómo replicar el análisis en Gephi, en <a href="https://javicanton.github.io/ui1_farodigital/2026-10-como-hemos-investigado-el-bulo.html">Cómo hemos investigado el bulo</a>. Los datos, la guía de la práctica y un cuaderno de Python están disponibles en el <a href="https://github.com/javicanton/practica_SNA">repositorio de la práctica</a>.</p>
     </div>
 
     <section class="preguntas" aria-label="Preguntas para el aula" style="margin:10px 0 26px">
@@ -232,6 +232,15 @@ text.lbl{font:11px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;st
       <details><summary>El bulo y el desmentido</summary><p>Color por postura. ¿Circulan por los mismos sitios? Si fueras la sección de Verificación de El Faro, ¿a qué tres cuentas contactarías primero?</p></details>
       <details><summary>Layouts</summary><p>Pulsa «Desordenar» y luego «Ejecutar layout». Cambia la repulsión y la longitud de arista. ¿Cambia la estructura o solo el aspecto?</p></details>
     </section>
+
+    <aside class="sidebox" aria-label="Relacionadas">
+      <h2>Relacionadas</h2>
+      <ul>
+        <li><a href="https://javicanton.github.io/ui1_farodigital/2026-10-como-hemos-investigado-el-bulo.html">Cómo hemos investigado el bulo del agua contaminada</a></li>
+        <li><a href="https://javicanton.github.io/ui1_farodigital/2026-10-reportaje-charo-palomo-whatsapp.html">Charo Palomo, la vecina que avisó a media ciudad antes que el Ayuntamiento</a></li>
+        <li><a href="https://javicanton.github.io/ui1_farodigital/noticia.html">Un corte de agua deja sin suministro a tres barrios de Puerto Vera durante doce horas</a></li>
+      </ul>
+    </aside>
 
     <section class="brief-card" aria-label="Ficha de la actividad">
       <h2>Ficha de la actividad</h2>
@@ -358,7 +367,17 @@ const sim = d3.forceSimulation(nodes)
   .force("charge",d3.forceManyBody().strength(-120).distanceMax(400))
   .force("x",d3.forceX(W/2).strength(.04)).force("y",d3.forceY(H/2).strength(.04))
   .force("collide",d3.forceCollide().radius(d=>d.r+1.5))
-  .on("tick",ticked);
+  .on("tick",ticked)
+  .on("end",()=>{ if(!fitted){ fitted=true; fit(); } });
+
+// Encuadre automático: ajusta el zoom para que se vea toda la red al terminar el primer layout
+let fitted=false;
+function fit(){
+  const vis=nodes.filter(d=>d.r); if(!vis.length) return;
+  const x0=d3.min(vis,d=>d.x-d.r), x1=d3.max(vis,d=>d.x+d.r), y0=d3.min(vis,d=>d.y-d.r), y1=d3.max(vis,d=>d.y+d.r);
+  const k=Math.min(2,0.92*Math.min(W/(x1-x0),H/(y1-y0)));
+  svg.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+}
 
 function ticked(){
   link.each(function(l){
@@ -486,7 +505,7 @@ d3.select("#search").on("change",e=>{const d=nodes.find(n=>n.label.toLowerCase()
 d3.select("#charge").on("input",e=>{sim.force("charge").strength(-e.target.value);sim.alpha(.6).restart();});
 d3.select("#dist").on("input",e=>{sim.force("link").distance(+e.target.value);sim.alpha(.6).restart();});
 d3.select("#scramble").on("click",()=>{sim.stop();nodes.forEach(d=>{d.x=Math.random()*W;d.y=Math.random()*H;});ticked();});
-d3.select("#relayout").on("click",()=>sim.alpha(1).restart());
+d3.select("#relayout").on("click",()=>{fitted=false;sim.alpha(1).restart();});
 window.addEventListener("resize",()=>{W=chart.clientWidth;H=chart.clientHeight;svg.attr("viewBox",[0,0,W,H]);
   sim.force("x").x(W/2);sim.force("y").y(H/2);sim.alpha(.3).restart();});
 

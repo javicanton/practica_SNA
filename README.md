@@ -13,6 +13,7 @@ La misma red se trabaja de tres formas complementarias:
 | Material | Para qué | Enlace |
 |---|---|---|
 | 🌐 **Pieza interactiva de El Faro** | Explorar la red en el navegador, sin instalar nada ni programar. Tiene el formato de una pieza del medio | [javicanton.github.io/practica_SNA](https://javicanton.github.io/practica_SNA/) |
+| 📰 **Publicado en El Faro** | La pieza dentro del medio, con su portada y una pieza de metodología con el paso a paso en Gephi | [Así viajó el bulo](https://javicanton.github.io/ui1_farodigital/2026-10-red-bulo-agua-contaminada.html) · [Cómo hemos investigado el bulo](https://javicanton.github.io/ui1_farodigital/2026-10-como-hemos-investigado-el-bulo.html) |
 | 🧭 **Guía de Gephi** | Práctica paso a paso para visualizar y analizar la red con Gephi | [`guia/practica_gephi_SNA.md`](guia/practica_gephi_SNA.md) |
 | 🐍 **Cuaderno de Python** | Calcular las métricas con NetworkX y visualizar con Plotly | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/javicanton/practica_SNA/blob/main/notebooks/practica_SNA_colab.ipynb) |
 
@@ -35,6 +36,7 @@ practica_SNA/
 └── scripts/
     ├── generar_red.py          Genera los datos (semilla fija, siempre la misma red)
     ├── exportar_json.py        Calcula métricas y reconstruye index.html
+    ├── exportar_faro.py        Copia la pieza al repositorio de El Faro con enlaces relativos
     └── plantilla_web.html      Plantilla de la visualización interactiva
 ```
 
@@ -100,6 +102,7 @@ Requiere Python 3 con `networkx`.
 ```bash
 python scripts/generar_red.py     # vuelve a crear los archivos de datos/
 python scripts/exportar_json.py   # recalcula métricas y reconstruye index.html
+python scripts/exportar_faro.py ../ui1_farodigital   # actualiza la pieza publicada en El Faro
 ```
 
 La semilla es fija, así que se obtiene exactamente la misma red. Los nombres de las cuentas de medios, verificadores e instituciones se asignan al final del script, en las listas `NOMBRES_MEDIOS`, `NOMBRES_VERIF` y `NOMBRES_INST`: puedes cambiarlos sin alterar la estructura. Para crear una red distinta, cambia `random.seed(2026)`.
